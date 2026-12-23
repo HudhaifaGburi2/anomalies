@@ -1,0 +1,19 @@
+product overlap matrix (|Pi & Pj|):
+   1   2  3   4  5   6
+1  4   0  0   0  0   0
+2  0  20  0   0  0   0
+3  0   0  4   0  0   0
+4  0   0  0  20  0  20
+5  0   0  0   0  5   0
+6  0   0  0  20  0  25
+unique products overall: 58
+ds4 product first/last row, n (sorted by first): [(np.int64(0), np.int64(19899), 922), (np.int64(7), np.int64(19773), 922), (np.int64(14), np.int64(19919), 1000), (np.int64(18), np.int64(19981), 1129), (np.int64(24), np.int64(19966), 1008), (np.int64(26), np.int64(19824), 1034), (np.int64(30), np.int64(19958), 958), (np.int64(31), np.int64(19939), 847), (np.int64(43), np.int64(19982), 1044), (np.int64(51), np.int64(19974), 980), (np.int64(68), np.int64(19987), 998), (np.int64(73), np.int64(20000), 837), (np.int64(78), np.int64(19878), 1039), (np.int64(85), np.int64(19912), 1100), (np.int64(107), np.int64(19838), 1090), (np.int64(114), np.int64(19911), 1028), (np.int64(136), np.int64(19888), 1115), (np.int64(200), np.int64(19997), 951), (np.int64(290), np.int64(19961), 960), (np.int64(298), np.int64(19860), 1039)]
+ds5 product first/last row, n (sorted by first): [(np.int64(0), np.int64(19922), 4185), (np.int64(2), np.int64(19977), 4335), (np.int64(10), np.int64(20004), 4587), (np.int64(40), np.int64(19981), 4456), (np.int64(8037), np.int64(19997), 2442)]
+ds6 product first/last row, n (sorted by first): [(np.int64(0), np.int64(19945), 820), (np.int64(3), np.int64(20007), 785), (np.int64(5), np.int64(19770), 998), (np.int64(12), np.int64(19837), 862), (np.int64(20), np.int64(19819), 918), (np.int64(26), np.int64(19983), 950), (np.int64(29), np.int64(19867), 963), (np.int64(38), np.int64(19886), 867), (np.int64(49), np.int64(19690), 939), (np.int64(58), np.int64(19751), 846), (np.int64(63), np.int64(19991), 835), (np.int64(65), np.int64(19927), 901), (np.int64(90), np.int64(19999), 794), (np.int64(100), np.int64(19907), 847), (np.int64(142), np.int64(19995), 943), (np.int64(160), np.int64(19851), 882), (np.int64(174), np.int64(19940), 868), (np.int64(250), np.int64(19933), 917), (np.int64(288), np.int64(19597), 828), (np.int64(298), np.int64(19971), 901), (np.int64(8000), np.int64(19963), 430), (np.int64(8011), np.int64(19972), 512), (np.int64(8014), np.int64(19847), 519), (np.int64(8076), np.int64(19904), 430), (np.int64(8276), np.int64(19898), 453)]
+ds5 within-product mean shift 1st->2nd half in within-product std units, top features: {'roll_speed_2': 0.66, 'roll_speed_4': 0.66, 'roll_speed_5': 0.65, 'motor_power_5': 0.65, 'roll_speed_3': 0.65, 'roll_speed_1': 0.65}
+ds6 within-product mean shift 1st->2nd half in within-product std units, top features: {'thickness_entry': inf, 'thickness_exit': inf, 'roll_speed_4': 0.65, 'roll_speed_5': 0.65, 'roll_speed_3': 0.65, 'roll_speed_1': 0.65}
+unfiltered support (first N coils incl. anomalies), transferred-std maxZ AUPRC
+ ds4 N=5: mean 0.879  median-centred: 0.866
+ ds4 N=10: mean 0.912  median-centred: 0.917
+ ds6 N=5: mean 0.819  median-centred: 0.803
+ ds6 N=10: mean 0.825  median-centred: 0.829

@@ -1,0 +1,20 @@
+setting=family aug=True summary=True seeds=0..2: 16 faults (smallest support pool 27), 48 inputs, 66126 train / 5000 validation / 5000 test normal coils
+
+===== fold 0: TEST ['Electric_1', 'Electric_2', 'Electric_3', 'Electric_4', 'Electric_5']
+  [   320s] seed 2: MAML a=0.05 val=1.000 | ANIL a=0.5 val=1.000 | FT a=0.01 steps=20
+  [   636s] seed 3: MAML a=0.05 val=0.999 | ANIL a=0.5 val=1.000 | FT a=0.1 steps=5
+
+===== fold 1: TEST ['Bearing_1', 'Bearing_2', 'Bearing_3', 'Bearing_4', 'Bearing_5']
+  [   959s] seed 2: MAML a=0.01 val=0.998 | ANIL a=0.05 val=1.000 | FT a=0.1 steps=20
+  [  1284s] seed 3: MAML a=0.01 val=0.997 | ANIL a=0.5 val=1.000 | FT a=0.1 steps=20
+
+===== fold 2: TEST ['WorkRoll_1', 'WorkRoll_2', 'WorkRoll_3', 'WorkRoll_4', 'WorkRoll_5']
+  [  1601s] seed 2: MAML a=0.01 val=1.000 | ANIL a=0.05 val=1.000 | FT a=0.01 steps=5
+  [  1925s] seed 3: MAML a=0.05 val=1.000 | ANIL a=0.5 val=1.000 | FT a=0.1 steps=20
+
+mean over faults and seeds  [AUPRC AUROC F1max TPR@1%FPR]
+MAML                        K=1: 0.854 0.975 0.825 0.824  K=5: 0.917 0.987 0.883 0.898  K=10: 0.929 0.989 0.897 0.911
+ANIL                        K=1: 0.811 0.963 0.787 0.777  K=5: 0.892 0.981 0.860 0.864  K=10: 0.902 0.983 0.870 0.877
+Pooled, no adaptation       K=1: 0.882 0.977 0.852 0.854  K=5: 0.882 0.977 0.852 0.854  K=10: 0.882 0.977 0.852 0.854
+Pooled + fine-tune          K=1: 0.791 0.958 0.774 0.764  K=5: 0.892 0.984 0.858 0.870  K=10: 0.930 0.990 0.897 0.913
+done in 1931s

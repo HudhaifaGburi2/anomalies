@@ -1,0 +1,33 @@
+setting=family aug=False summary=False seeds=0..2: 16 faults (smallest support pool 27), 46 inputs, 66126 train / 5000 validation / 5000 test normal coils
+
+===== fold 0: train 9 faults, validate ['Bearing_3', 'WorkRoll_3'], TEST ['Electric_1', 'Electric_2', 'Electric_3', 'Electric_4', 'Electric_5']
+  [   177s] seed 0 maml: alpha=0.05 val=0.388
+  [   203s] seed 0 pooled: fine-tune alpha=0.1 steps=20 val=0.708
+  [   380s] seed 1 maml: alpha=0.05 val=0.353
+  [   404s] seed 1 pooled: fine-tune alpha=0.1 steps=5 val=0.723
+  [   584s] seed 2 maml: alpha=0.05 val=0.412
+  [   611s] seed 2 pooled: fine-tune alpha=0.1 steps=5 val=0.710
+
+===== fold 1: train 9 faults, validate ['Electric_3', 'WorkRoll_3'], TEST ['Bearing_1', 'Bearing_2', 'Bearing_3', 'Bearing_4', 'Bearing_5']
+  [   810s] seed 0 maml: alpha=0.05 val=0.283
+  [   837s] seed 0 pooled: fine-tune alpha=0.1 steps=20 val=0.560
+  [  1024s] seed 1 maml: alpha=0.05 val=0.278
+  [  1047s] seed 1 pooled: fine-tune alpha=0.1 steps=20 val=0.582
+  [  1248s] seed 2 maml: alpha=0.05 val=0.301
+  [  1277s] seed 2 pooled: fine-tune alpha=0.1 steps=20 val=0.566
+
+===== fold 2: train 9 faults, validate ['Electric_3', 'Bearing_3'], TEST ['WorkRoll_1', 'WorkRoll_2', 'WorkRoll_3', 'WorkRoll_4', 'WorkRoll_5']
+  [  1487s] seed 0 maml: alpha=0.05 val=0.407
+  [  1508s] seed 0 pooled: fine-tune alpha=0.1 steps=20 val=0.642
+  [  1694s] seed 1 maml: alpha=0.05 val=0.389
+  [  1720s] seed 1 pooled: fine-tune alpha=0.1 steps=20 val=0.641
+  [  1924s] seed 2 maml: alpha=0.05 val=0.424
+  [  1945s] seed 2 pooled: fine-tune alpha=0.1 steps=20 val=0.711
+
+===== family aug=False summary=False: mean AUPRC over held-out faults and seeds
+Max |z| (no fault labels)     K=1: 0.897  K=5: 0.897  K=10: 0.897
+LogReg on support             K=1: 0.274  K=5: 0.833  K=10: 0.967
+Pooled, no adaptation         K=1: 0.248  K=5: 0.248  K=10: 0.248
+Pooled + fine-tune            K=1: 0.335  K=5: 0.720  K=10: 0.852
+MAML                          K=1: 0.354  K=5: 0.586  K=10: 0.654
+done in 1955s

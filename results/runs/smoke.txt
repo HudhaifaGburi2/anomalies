@@ -1,0 +1,17 @@
+setting=family aug=True summary=True seeds=0..0: 16 faults (smallest support pool 27), 48 inputs, 66126 train / 10000 test normal coils
+
+===== fold 0: train 9 faults, validate ['Bearing_3', 'WorkRoll_3'], TEST ['Electric_1', 'Electric_2', 'Electric_3', 'Electric_4', 'Electric_5']
+  [    13s] seed 0 maml: alpha=0.05 val=0.918
+  [    20s] seed 0 fomaml: alpha=0.05 val=0.825
+  [    23s] seed 0 pooled: fine-tune alpha=0.1 steps=20 val=0.860
+  [    24s] seed 0 proto: val=0.903
+
+===== family aug=True summary=True: mean AUPRC over held-out faults and seeds
+Max |z| (no fault labels)     K=1: 0.755  K=5: 0.755  K=10: 0.755
+LogReg on support             K=1: 0.083  K=5: 0.821  K=10: 0.983
+Pooled, no adaptation         K=1: 0.164  K=5: 0.164  K=10: 0.164
+Pooled + fine-tune            K=1: 0.205  K=5: 0.537  K=10: 0.723
+MAML                          K=1: 0.277  K=5: 0.511  K=10: 0.584
+FOMAML                        K=1: 0.236  K=5: 0.355  K=10: 0.412
+ProtoNet                      K=1: 0.186  K=5: 0.389  K=10: 0.428
+done in 56s

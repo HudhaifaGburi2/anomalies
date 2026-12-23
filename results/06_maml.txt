@@ -1,0 +1,78 @@
+features=46 varying=43 | train tasks=20 val=4 | groups: {'early_unseen(ds5)': 4, 'late_unseen(ds5+ds6)': 6, 'seen_drift(ds6)': 20}
+VAL baseline (transferred-std max-z) AUPRC by N: {2: 0.891, 5: 0.927, 10: 0.929}
+[  199s] MAML-raw seed0: val by inner-lr [(0.01, np.float64(0.973)), (0.1, np.float64(0.99))] -> lr=0.1
+         sanity N=50 on 6 meta-train products: MAML-raw 0.995 vs baseline 0.937
+[  228s] Pooled-raw seed0: val no-adapt 0.958, finetune [(0.01, np.float64(0.955)), (0.1, np.float64(0.862))] -> lr=0.01
+[  430s] MAML-raw seed1: val by inner-lr [(0.01, np.float64(0.975)), (0.1, np.float64(0.992))] -> lr=0.1
+[  461s] Pooled-raw seed1: val no-adapt 0.974, finetune [(0.01, np.float64(0.971)), (0.1, np.float64(0.931))] -> lr=0.01
+[  656s] MAML-raw seed2: val by inner-lr [(0.01, np.float64(0.976)), (0.1, np.float64(0.996))] -> lr=0.1
+[  685s] Pooled-raw seed2: val no-adapt 0.968, finetune [(0.01, np.float64(0.969)), (0.1, np.float64(0.96))] -> lr=0.01
+[  888s] MAML-ctx seed0: val by inner-lr [(0.01, np.float64(0.963)), (0.1, np.float64(0.97))] -> lr=0.1
+         sanity N=50 on 6 meta-train products: MAML-ctx 0.993 vs baseline 0.937
+[  921s] Pooled-ctx seed0: val no-adapt 0.962, finetune [(0.01, np.float64(0.962)), (0.1, np.float64(0.962))] -> lr=0.1
+[ 1125s] MAML-ctx seed1: val by inner-lr [(0.01, np.float64(0.967)), (0.1, np.float64(0.97))] -> lr=0.1
+[ 1157s] Pooled-ctx seed1: val no-adapt 0.968, finetune [(0.01, np.float64(0.968)), (0.1, np.float64(0.968))] -> lr=0.1
+[ 1408s] MAML-ctx seed2: val by inner-lr [(0.01, np.float64(0.976)), (0.1, np.float64(0.976))] -> lr=0.1
+[ 1446s] Pooled-ctx seed2: val no-adapt 0.976, finetune [(0.01, np.float64(0.976)), (0.1, np.float64(0.976))] -> lr=0.01
+
+=== early_unseen(ds5) | support=first N normal coils  (products=4; oracle own-stats max-z = 0.911)
+method                                   N=2             N=5            N=10
+transferred-std max-z                  0.805           0.847           0.854
+MAML-raw                        0.945±0.005     0.945±0.005     0.945±0.005 
+Pooled-raw (no adapt)           0.933±0.012     0.933±0.012     0.933±0.012 
+Pooled-raw + finetune           0.933±0.012     0.933±0.012     0.933±0.012 
+MAML-ctx                        0.940±0.004     0.949±0.005     0.960±0.004 
+Pooled-ctx (no adapt)           0.933±0.003     0.941±0.002     0.952±0.002 
+Pooled-ctx + finetune           0.933±0.003     0.941±0.002     0.952±0.002 
+  per-family AUPRC at N=5 (family vs normal, mean over products with >=3 cases):
+   baseline                   {'Reduction': 0.847, 'Electric': 0.648, 'Bearing': 0.898, 'WorkRoll': 0.766}
+   MAML-ctx                   {'Reduction': 0.975, 'Electric': 0.968, 'Bearing': 0.908, 'WorkRoll': 0.776}
+   Pooled-ctx (no adapt)      {'Reduction': 0.976, 'Electric': 0.962, 'Bearing': 0.905, 'WorkRoll': 0.743}
+   MAML-raw                   {'Reduction': 0.98, 'Electric': 0.994, 'Bearing': 0.922, 'WorkRoll': 0.776}
+
+=== late_unseen(ds5+ds6) | support=first N normal coils  (products=6; oracle own-stats max-z = 0.908)
+method                                   N=2             N=5            N=10
+transferred-std max-z                  0.806           0.817           0.821
+MAML-raw                        0.939±0.007     0.933±0.005     0.932±0.008 
+Pooled-raw (no adapt)           0.921±0.016     0.921±0.016     0.921±0.016 
+Pooled-raw + finetune           0.922±0.016     0.919±0.015     0.919±0.016 
+MAML-ctx                        0.935±0.008     0.937±0.011     0.949±0.005 
+Pooled-ctx (no adapt)           0.921±0.004     0.921±0.004     0.931±0.007 
+Pooled-ctx + finetune           0.921±0.004     0.922±0.003     0.931±0.007 
+  per-family AUPRC at N=5 (family vs normal, mean over products with >=3 cases):
+   baseline                   {'Reduction': 0.744, 'Electric': 0.824, 'Bearing': 0.955, 'WorkRoll': 0.6}
+   MAML-ctx                   {'Reduction': 0.885, 'Electric': 0.945, 'Bearing': 0.97, 'WorkRoll': 0.81}
+   Pooled-ctx (no adapt)      {'Reduction': 0.876, 'Electric': 0.943, 'Bearing': 0.969, 'WorkRoll': 0.734}
+   MAML-raw                   {'Reduction': 0.85, 'Electric': 0.996, 'Bearing': 0.953, 'WorkRoll': 0.813}
+
+=== late_unseen(ds5+ds6) | support=first N coils, unfiltered  (products=6; oracle own-stats max-z = 0.908)
+method                                   N=2             N=5            N=10
+transferred-std max-z                  0.769           0.802           0.815
+MAML-raw                        0.902±0.007     0.908±0.005     0.899±0.003 
+Pooled-raw (no adapt)           0.921±0.016     0.921±0.016     0.921±0.016 
+Pooled-raw + finetune           0.896±0.014     0.902±0.013     0.901±0.012 
+MAML-ctx                        0.927±0.006     0.930±0.009     0.933±0.008 
+Pooled-ctx (no adapt)           0.913±0.004     0.913±0.003     0.918±0.009 
+Pooled-ctx + finetune           0.913±0.004     0.914±0.003     0.915±0.011 
+  per-family AUPRC at N=5 (family vs normal, mean over products with >=3 cases):
+   baseline                   {'Reduction': 0.737, 'Electric': 0.805, 'Bearing': 0.955, 'WorkRoll': 0.583}
+   MAML-ctx                   {'Reduction': 0.884, 'Electric': 0.94, 'Bearing': 0.97, 'WorkRoll': 0.786}
+   Pooled-ctx (no adapt)      {'Reduction': 0.876, 'Electric': 0.935, 'Bearing': 0.969, 'WorkRoll': 0.711}
+   MAML-raw                   {'Reduction': 0.843, 'Electric': 0.943, 'Bearing': 0.953, 'WorkRoll': 0.782}
+
+=== seen_drift(ds6) | support=first N normal coils  (products=20; oracle own-stats max-z = 0.894)
+method                                   N=2             N=5            N=10
+transferred-std max-z                  0.800           0.819           0.827
+MAML-raw                        0.939±0.003     0.940±0.003     0.940±0.003 
+Pooled-raw (no adapt)           0.933±0.009     0.933±0.009     0.933±0.009 
+Pooled-raw + finetune           0.933±0.009     0.930±0.009     0.931±0.009 
+MAML-ctx                        0.923±0.008     0.938±0.006     0.945±0.002 
+Pooled-ctx (no adapt)           0.917±0.001     0.934±0.001     0.943±0.001 
+Pooled-ctx + finetune           0.917±0.001     0.934±0.000     0.943±0.001 
+  per-family AUPRC at N=5 (family vs normal, mean over products with >=3 cases):
+   baseline                   {'Reduction': 0.731, 'Electric': 0.714, 'Bearing': 0.919, 'WorkRoll': 0.633}
+   MAML-ctx                   {'Reduction': 0.874, 'Electric': 0.969, 'Bearing': 0.897, 'WorkRoll': 0.854}
+   Pooled-ctx (no adapt)      {'Reduction': 0.872, 'Electric': 0.966, 'Bearing': 0.893, 'WorkRoll': 0.834}
+   MAML-raw                   {'Reduction': 0.886, 'Electric': 0.999, 'Bearing': 0.971, 'WorkRoll': 0.819}
+
+done in 1545s

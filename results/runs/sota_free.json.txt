@@ -1,0 +1,40 @@
+setting=stand aug=True summary=True seeds=0..2: 16 faults (smallest support pool 27), 48 inputs, 66126 train / 5000 validation / 5000 test normal coils
+label-free / per-task baselines on 15 faults
+[   46s] seed 0 iforest
+[   65s] seed 0 AE
+[  168s] seed 0 devnet
+[  174s] seed 1 iforest
+[  189s] seed 1 AE
+[  310s] seed 1 devnet
+[  315s] seed 2 iforest
+[  333s] seed 2 AE
+[  450s] seed 2 devnet
+[  454s] seed 3 iforest
+[  466s] seed 3 AE
+[  590s] seed 3 devnet
+[  594s] seed 4 iforest
+[  605s] seed 4 AE
+[  692s] seed 4 devnet
+[  696s] seed 5 iforest
+[  710s] seed 5 AE
+[  807s] seed 5 devnet
+[  811s] seed 6 iforest
+[  824s] seed 6 AE
+[  919s] seed 6 devnet
+[  923s] seed 7 iforest
+[  935s] seed 7 AE
+[ 1020s] seed 7 devnet
+[ 1026s] seed 8 iforest
+[ 1043s] seed 8 AE
+[ 1156s] seed 8 devnet
+[ 1160s] seed 9 iforest
+[ 1171s] seed 9 AE
+[ 1301s] seed 9 devnet
+
+mean over faults and seeds  [AUPRC AUROC F1max TPR@1%FPR]
+Max |z| (no fault labels)   K=1: 0.897 0.974 0.887 0.871  K=5: 0.897 0.974 0.887 0.871  K=10: 0.897 0.974 0.887 0.871
+LogReg on support           K=1: 0.351 0.849 0.384 0.325  K=5: 0.894 0.990 0.853 0.871  K=10: 0.979 0.998 0.956 0.977
+Isolation Forest            K=1: 0.084 0.816 0.161 0.031  K=5: 0.084 0.816 0.161 0.031  K=10: 0.084 0.816 0.161 0.031
+Autoencoder                 K=1: 0.504 0.924 0.513 0.460  K=5: 0.504 0.924 0.513 0.460  K=10: 0.504 0.924 0.513 0.460
+DevNet                      K=1: 0.442 0.845 0.479 0.422  K=5: 0.860 0.980 0.824 0.839  K=10: 0.941 0.993 0.911 0.931
+done in 1301s

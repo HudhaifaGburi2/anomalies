@@ -1,0 +1,33 @@
+setting=family aug=False summary=True seeds=0..2: 16 faults (smallest support pool 27), 48 inputs, 66126 train / 5000 validation / 5000 test normal coils
+
+===== fold 0: train 9 faults, validate ['Bearing_3', 'WorkRoll_3'], TEST ['Electric_1', 'Electric_2', 'Electric_3', 'Electric_4', 'Electric_5']
+  [   166s] seed 0 maml: alpha=0.01 val=0.891
+  [   191s] seed 0 pooled: fine-tune alpha=0.01 steps=20 val=0.889
+  [   367s] seed 1 maml: alpha=0.05 val=0.914
+  [   388s] seed 1 pooled: fine-tune alpha=0.01 steps=20 val=0.906
+  [   566s] seed 2 maml: alpha=0.05 val=0.897
+  [   585s] seed 2 pooled: fine-tune alpha=0.01 steps=20 val=0.893
+
+===== fold 1: train 9 faults, validate ['Electric_3', 'WorkRoll_3'], TEST ['Bearing_1', 'Bearing_2', 'Bearing_3', 'Bearing_4', 'Bearing_5']
+  [   731s] seed 0 maml: alpha=0.05 val=0.717
+  [   750s] seed 0 pooled: fine-tune alpha=0.1 steps=20 val=0.677
+  [   900s] seed 1 maml: alpha=0.05 val=0.678
+  [   921s] seed 1 pooled: fine-tune alpha=0.1 steps=20 val=0.690
+  [  1060s] seed 2 maml: alpha=0.05 val=0.676
+  [  1075s] seed 2 pooled: fine-tune alpha=0.01 steps=20 val=0.653
+
+===== fold 2: train 9 faults, validate ['Electric_3', 'Bearing_3'], TEST ['WorkRoll_1', 'WorkRoll_2', 'WorkRoll_3', 'WorkRoll_4', 'WorkRoll_5']
+  [  1182s] seed 0 maml: alpha=0.05 val=0.788
+  [  1195s] seed 0 pooled: fine-tune alpha=0.1 steps=20 val=0.758
+  [  1316s] seed 1 maml: alpha=0.05 val=0.737
+  [  1330s] seed 1 pooled: fine-tune alpha=0.1 steps=20 val=0.735
+  [  1430s] seed 2 maml: alpha=0.05 val=0.699
+  [  1444s] seed 2 pooled: fine-tune alpha=0.1 steps=20 val=0.714
+
+===== family aug=False summary=True: mean AUPRC over held-out faults and seeds
+Max |z| (no fault labels)     K=1: 0.897  K=5: 0.897  K=10: 0.897
+LogReg on support             K=1: 0.351  K=5: 0.894  K=10: 0.979
+Pooled, no adaptation         K=1: 0.745  K=5: 0.745  K=10: 0.745
+Pooled + fine-tune            K=1: 0.691  K=5: 0.795  K=10: 0.855
+MAML                          K=1: 0.712  K=5: 0.852  K=10: 0.888
+done in 1447s

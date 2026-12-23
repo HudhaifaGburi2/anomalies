@@ -1,0 +1,98 @@
+setting=family aug=True summary=True: 16 fault tasks (Bearing_1:91, Bearing_2:121, Bearing_3:208, Bearing_4:154, Bearing_5:114, Electric_1:171, Electric_2:241, Electric_3:231, Electric_4:321, Electric_5:159, Reduction:942, WorkRoll_1:183, WorkRoll_2:175, WorkRoll_3:225, WorkRoll_4:233, WorkRoll_5:232), 48 features, 66126 train / 10000 test normal coils
+
+===== fold 0: meta-train on 9 faults ['Bearing_1', 'Bearing_2', 'Bearing_4', 'Bearing_5', 'Reduction', 'WorkRoll_1', 'WorkRoll_2', 'WorkRoll_4', 'WorkRoll_5'], validate on ['Bearing_3', 'WorkRoll_3'], TEST on unseen ['Electric_1', 'Electric_2', 'Electric_3', 'Electric_4', 'Electric_5']
+  --- what one adaptation looks like BEFORE any meta-training (random theta):
+    [untrained] unseen fault 'Electric_1', support = 5 faulty + 50 normal coils, alpha=0.01
+      support loss at each inner step: 1.108 -> 1.086 -> 1.067 -> 1.048 -> 1.030
+      query loss 0.680 -> 0.669 | query AUPRC 0.371 -> 0.414 | weights moved by 0.4% of their norm
+  --- meta-training (MAML). Watch the gap between BEFORE and AFTER: the init is learning to be adaptable.
+    alpha = 0.01
+      iter   200 | query loss BEFORE adapting 0.446 -> AFTER 0.300 | val AUPRC (unseen faults, adapted) 0.860
+      iter   400 | query loss BEFORE adapting 0.162 -> AFTER 0.111 | val AUPRC (unseen faults, adapted) 0.965
+      iter   600 | query loss BEFORE adapting 0.084 -> AFTER 0.071 | val AUPRC (unseen faults, adapted) 0.973
+      iter   800 | query loss BEFORE adapting 0.069 -> AFTER 0.062 | val AUPRC (unseen faults, adapted) 0.987
+      iter  1000 | query loss BEFORE adapting 0.063 -> AFTER 0.059 | val AUPRC (unseen faults, adapted) 0.988
+      iter  1200 | query loss BEFORE adapting 0.056 -> AFTER 0.052 | val AUPRC (unseen faults, adapted) 0.991
+      iter  1400 | query loss BEFORE adapting 0.054 -> AFTER 0.051 | val AUPRC (unseen faults, adapted) 0.992
+      iter  1600 | query loss BEFORE adapting 0.048 -> AFTER 0.045 | val AUPRC (unseen faults, adapted) 0.992
+      iter  1800 | query loss BEFORE adapting 0.045 -> AFTER 0.043 | val AUPRC (unseen faults, adapted) 0.994
+      iter  2000 | query loss BEFORE adapting 0.045 -> AFTER 0.043 | val AUPRC (unseen faults, adapted) 0.994
+    alpha = 0.05
+      iter   200 | query loss BEFORE adapting 0.959 -> AFTER 0.255 | val AUPRC (unseen faults, adapted) 0.918
+      iter   400 | query loss BEFORE adapting 1.268 -> AFTER 0.121 | val AUPRC (unseen faults, adapted) 0.954
+      iter   600 | query loss BEFORE adapting 1.663 -> AFTER 0.085 | val AUPRC (unseen faults, adapted) 0.969
+      iter   800 | query loss BEFORE adapting 2.210 -> AFTER 0.069 | val AUPRC (unseen faults, adapted) 0.985
+      iter  1000 | query loss BEFORE adapting 3.040 -> AFTER 0.061 | val AUPRC (unseen faults, adapted) 0.993
+      iter  1200 | query loss BEFORE adapting 4.096 -> AFTER 0.049 | val AUPRC (unseen faults, adapted) 0.998
+      iter  1400 | query loss BEFORE adapting 4.902 -> AFTER 0.045 | val AUPRC (unseen faults, adapted) 0.998
+      iter  1600 | query loss BEFORE adapting 5.709 -> AFTER 0.036 | val AUPRC (unseen faults, adapted) 0.999
+      iter  1800 | query loss BEFORE adapting 6.450 -> AFTER 0.037 | val AUPRC (unseen faults, adapted) 1.000
+      iter  2000 | query loss BEFORE adapting 6.732 -> AFTER 0.034 | val AUPRC (unseen faults, adapted) 1.000
+  --- the same episode AFTER training:
+    [MAML init] unseen fault 'Electric_1', support = 5 faulty + 50 normal coils, alpha=0.05
+      support loss at each inner step: 18.850 -> 2.628 -> 1.139 -> 0.546 -> 0.145
+      query loss 7.003 -> 0.108 | query AUPRC 0.470 -> 0.994 | weights moved by 7.8% of their norm
+    [pooled init] unseen fault 'Electric_1', support = 5 faulty + 50 normal coils, alpha=0.01
+      support loss at each inner step: 2.268 -> 1.055 -> 0.554 -> 0.256 -> 0.174
+      query loss 0.464 -> 0.120 | query AUPRC 0.930 -> 0.981 | weights moved by 1.7% of their norm
+  [  226s] seed 0: MAML alpha=0.05 (val 1.000) | fine-tune alpha=0.01, steps=5 (val 0.995)
+  [  500s] seed 1: MAML alpha=0.05 (val 1.000) | fine-tune alpha=0.01, steps=20 (val 0.999)
+  [  742s] seed 2: MAML alpha=0.05 (val 1.000) | fine-tune alpha=0.01, steps=5 (val 0.995)
+
+===== fold 1: meta-train on 9 faults ['Electric_1', 'Electric_2', 'Electric_4', 'Electric_5', 'Reduction', 'WorkRoll_1', 'WorkRoll_2', 'WorkRoll_4', 'WorkRoll_5'], validate on ['Electric_3', 'WorkRoll_3'], TEST on unseen ['Bearing_1', 'Bearing_2', 'Bearing_3', 'Bearing_4', 'Bearing_5']
+  [  943s] seed 0: MAML alpha=0.01 (val 0.996) | fine-tune alpha=0.1, steps=20 (val 0.997)
+  [ 1134s] seed 1: MAML alpha=0.01 (val 0.996) | fine-tune alpha=0.1, steps=20 (val 0.998)
+  [ 1327s] seed 2: MAML alpha=0.01 (val 0.995) | fine-tune alpha=0.1, steps=20 (val 0.996)
+
+===== fold 2: meta-train on 9 faults ['Bearing_1', 'Bearing_2', 'Bearing_4', 'Bearing_5', 'Electric_1', 'Electric_2', 'Electric_4', 'Electric_5', 'Reduction'], validate on ['Electric_3', 'Bearing_3'], TEST on unseen ['WorkRoll_1', 'WorkRoll_2', 'WorkRoll_3', 'WorkRoll_4', 'WorkRoll_5']
+  [ 1518s] seed 0: MAML alpha=0.01 (val 1.000) | fine-tune alpha=0.01, steps=5 (val 1.000)
+  [ 1711s] seed 1: MAML alpha=0.01 (val 0.999) | fine-tune alpha=0.01, steps=5 (val 0.999)
+  [ 1903s] seed 2: MAML alpha=0.05 (val 1.000) | fine-tune alpha=0.1, steps=20 (val 1.000)
+
+===== RESULTS (family held out): AUPRC on fault labels never seen in training (15 faults, 3 seeds, 5 support draws)
+method                                   K=1             K=5            K=10
+Max |z| (no fault labels)       0.886±0.000     0.886±0.000     0.886±0.000 
+LogReg on support only          0.279±0.000     0.866±0.000     0.970±0.000 
+Pooled, no adaptation           0.842±0.009     0.842±0.009     0.842±0.009 
+Pooled + fine-tune              0.802±0.038     0.865±0.007     0.890±0.008 
+MAML                            0.837±0.015     0.897±0.015     0.910±0.013 
+
+per fault at K=1 (mean over seeds):
+fault           Max |z| (no fault labels    LogReg on support only     Pooled, no adaptation        Pooled + fine-tune                      MAML
+Electric_1                         0.723                     0.078                     0.770                     0.775                     0.767
+Electric_2                         0.762                     0.070                     0.783                     0.789                     0.735
+Electric_3                         0.756                     0.076                     0.821                     0.812                     0.740
+Electric_4                         0.798                     0.085                     0.788                     0.802                     0.798
+Electric_5                         0.781                     0.124                     0.816                     0.833                     0.805
+Bearing_1                          1.000                     0.820                     0.998                     0.998                     0.998
+Bearing_2                          0.977                     0.288                     0.971                     0.971                     0.965
+Bearing_3                          1.000                     0.716                     0.999                     0.999                     0.999
+Bearing_4                          1.000                     0.439                     0.984                     0.790                     0.983
+Bearing_5                          0.883                     0.174                     0.785                     0.738                     0.792
+WorkRoll_1                         0.998                     0.503                     0.979                     0.980                     0.970
+WorkRoll_2                         0.902                     0.120                     0.742                     0.604                     0.772
+WorkRoll_3                         0.948                     0.266                     0.794                     0.706                     0.789
+WorkRoll_4                         0.927                     0.224                     0.732                     0.675                     0.796
+WorkRoll_5                         0.835                     0.201                     0.663                     0.559                     0.647
+
+per fault at K=5 (mean over seeds):
+fault           Max |z| (no fault labels    LogReg on support only     Pooled, no adaptation        Pooled + fine-tune                      MAML
+Electric_1                         0.723                     0.720                     0.770                     0.812                     0.877
+Electric_2                         0.762                     0.793                     0.783                     0.820                     0.847
+Electric_3                         0.756                     0.857                     0.821                     0.844                     0.890
+Electric_4                         0.798                     0.857                     0.788                     0.821                     0.906
+Electric_5                         0.781                     0.889                     0.816                     0.861                     0.931
+Bearing_1                          1.000                     1.000                     0.998                     0.998                     0.998
+Bearing_2                          0.977                     0.995                     0.971                     0.972                     0.965
+Bearing_3                          1.000                     0.999                     0.999                     0.999                     0.999
+Bearing_4                          1.000                     0.976                     0.984                     0.986                     0.983
+Bearing_5                          0.883                     0.797                     0.785                     0.788                     0.810
+WorkRoll_1                         0.998                     0.927                     0.979                     0.977                     0.979
+WorkRoll_2                         0.902                     0.752                     0.742                     0.806                     0.844
+WorkRoll_3                         0.948                     0.831                     0.794                     0.812                     0.843
+WorkRoll_4                         0.927                     0.862                     0.732                     0.828                     0.855
+WorkRoll_5                         0.835                     0.728                     0.663                     0.651                     0.731
+K=1: MAML minus fine-tune per fault: mean +0.035, MAML better on 6/15, worse on 4/15
+K=5: MAML minus fine-tune per fault: mean +0.032, MAML better on 10/15, worse on 0/15
+K=10: MAML minus fine-tune per fault: mean +0.020, MAML better on 7/15, worse on 2/15
+done in 1931s

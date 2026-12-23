@@ -1,0 +1,41 @@
+setting=family aug=True summary=True seeds=4..5: 16 faults (smallest support pool 27), 48 inputs, 66126 train / 5000 validation / 5000 test normal coils
+
+===== fold 0: train 9 faults, validate ['Bearing_3', 'WorkRoll_3'], TEST ['Electric_1', 'Electric_2', 'Electric_3', 'Electric_4', 'Electric_5']
+  [   162s] seed 4 maml: alpha=0.05 val=0.999
+  [   257s] seed 4 fomaml: alpha=0.05 val=0.993
+  [   294s] seed 4 pooled: fine-tune alpha=0.1 steps=20 val=0.991
+  [   328s] seed 4 proto: val=0.999
+  [   526s] seed 5 maml: alpha=0.05 val=0.999
+  [   617s] seed 5 fomaml: alpha=0.01 val=0.998
+  [   656s] seed 5 pooled: fine-tune alpha=0.1 steps=20 val=0.999
+  [   704s] seed 5 proto: val=1.000
+
+===== fold 1: train 9 faults, validate ['Electric_3', 'WorkRoll_3'], TEST ['Bearing_1', 'Bearing_2', 'Bearing_3', 'Bearing_4', 'Bearing_5']
+  [   896s] seed 4 maml: alpha=0.01 val=0.996
+  [   998s] seed 4 fomaml: alpha=0.01 val=0.996
+  [  1044s] seed 4 pooled: fine-tune alpha=0.01 steps=20 val=0.997
+  [  1084s] seed 4 proto: val=0.999
+  [  1271s] seed 5 maml: alpha=0.01 val=0.998
+  [  1384s] seed 5 fomaml: alpha=0.01 val=0.999
+  [  1425s] seed 5 pooled: fine-tune alpha=0.1 steps=20 val=0.998
+  [  1468s] seed 5 proto: val=1.000
+
+===== fold 2: train 9 faults, validate ['Electric_3', 'Bearing_3'], TEST ['WorkRoll_1', 'WorkRoll_2', 'WorkRoll_3', 'WorkRoll_4', 'WorkRoll_5']
+  [  1676s] seed 4 maml: alpha=0.01 val=1.000
+  [  1785s] seed 4 fomaml: alpha=0.05 val=1.000
+  [  1828s] seed 4 pooled: fine-tune alpha=0.1 steps=20 val=1.000
+  [  1854s] seed 4 proto: val=1.000
+  [  2051s] seed 5 maml: alpha=0.01 val=1.000
+  [  2152s] seed 5 fomaml: alpha=0.01 val=1.000
+  [  2193s] seed 5 pooled: fine-tune alpha=0.1 steps=20 val=1.000
+  [  2219s] seed 5 proto: val=1.000
+
+===== family aug=True summary=True: mean AUPRC over held-out faults and seeds
+Max |z| (no fault labels)     K=1: 0.897  K=5: 0.897  K=10: 0.897
+LogReg on support             K=1: 0.351  K=5: 0.894  K=10: 0.979
+Pooled, no adaptation         K=1: 0.869  K=5: 0.869  K=10: 0.869
+Pooled + fine-tune            K=1: 0.708  K=5: 0.881  K=10: 0.942
+MAML                          K=1: 0.847  K=5: 0.902  K=10: 0.916
+FOMAML                        K=1: 0.843  K=5: 0.899  K=10: 0.913
+ProtoNet                      K=1: 0.663  K=5: 0.819  K=10: 0.837
+done in 2251s

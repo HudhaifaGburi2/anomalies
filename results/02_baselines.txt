@@ -1,0 +1,30 @@
+KAGGLE Operational_Hours alone AUROC/AUPRC: (0.982, 0.729)
+  corr(OpHours,RUL)=-0.985 ; fail rate by OpHours decile: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.057, 0.543]
+
+TCM 1) within-dataset, chronological 70/30. (AUROC,AUPRC)
+ ds1: GBM-sup (1.0, 0.998) | IsoForest (0.957, 0.589) | per-product maxZ (0.999, 0.997) | GBM AUPRC by family {'Reduction': 0.998}
+ ds2: GBM-sup (0.998, 0.994) | IsoForest (0.706, 0.113) | per-product maxZ (0.995, 0.989) | GBM AUPRC by family {'Reduction': 0.994}
+ ds3: GBM-sup (0.98, 0.928) | IsoForest (0.737, 0.149) | per-product maxZ (0.987, 0.955) | GBM AUPRC by family {'Reduction': 0.98, 'Electric': 0.965, 'Bearing': 0.928, 'WorkRoll': 0.676}
+ ds4: GBM-sup (0.909, 0.751) | IsoForest (0.632, 0.079) | per-product maxZ (0.992, 0.967) | GBM AUPRC by family {'Reduction': 0.985, 'Electric': 0.855, 'Bearing': 0.724, 'WorkRoll': 0.22}
+ ds5: GBM-sup (0.844, 0.425) | IsoForest (0.585, 0.119) | per-product maxZ (0.98, 0.926) | GBM AUPRC by family {'Reduction': 0.596, 'Electric': 0.33, 'Bearing': 0.42, 'WorkRoll': 0.036}
+ ds6: GBM-sup (0.79, 0.341) | IsoForest (0.554, 0.068) | per-product maxZ (0.957, 0.874) | GBM AUPRC by family {'Reduction': 0.588, 'Electric': 0.178, 'Bearing': 0.055, 'WorkRoll': 0.017}
+
+TCM 2) cross-dataset zero-shot GBM (train all of src, test all of tgt)
+ (3,)->4: (0.703, 0.083)
+ (4,)->3: (0.898, 0.726)
+ (3, 4)->5: (0.895, 0.675)
+ (3, 4)->6: (0.913, 0.603)
+ (1, 2)->3: (0.641, 0.325)
+ (5,)->6: (0.806, 0.427)
+
+TCM 3) leave-products-out within ds4/ds6 (5 folds over products), zero-shot GBM
+ ds4: folds [(0.972, 0.815), (0.861, 0.597), (0.941, 0.802), (0.94, 0.802), (0.792, 0.323)]  mean AUPRC 0.668
+ ds6: folds [(0.892, 0.544), (0.832, 0.632), (0.891, 0.686), (0.792, 0.367), (0.852, 0.568)]  mean AUPRC 0.559
+
+TCM 4) leave-anomaly-family-out (train ds3+4 without family f, test ds3+4 chrono tail on f vs normal)
+ held-out Reduction: unseen (0.914, 0.479) | seen (1.0, 0.982)  (n_pos=136)
+ held-out Electric: unseen (0.674, 0.053) | seen (0.997, 0.972)  (n_pos=158)
+ held-out Bearing: unseen (0.908, 0.51) | seen (0.987, 0.883)  (n_pos=105)
+ held-out WorkRoll: unseen (0.632, 0.088) | seen (0.903, 0.603)  (n_pos=196)
+
+TCM 5) few-shot per-product learning curve on ds6 (new product = task): K anomalies + 10K normals as support; rest of product = query. mean AUPRC over products x 3 seeds

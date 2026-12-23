@@ -1,0 +1,49 @@
+setting=stand aug=False summary=True seeds=0..2: 16 faults (smallest support pool 27), 48 inputs, 66126 train / 5000 validation / 5000 test normal coils
+
+===== fold 0: train 10 faults, validate ['Electric_2', 'Bearing_2', 'WorkRoll_2'], TEST ['Electric_1', 'Bearing_1', 'WorkRoll_1']
+  [   202s] seed 0 maml: alpha=0.01 val=0.678
+  [   232s] seed 0 pooled: fine-tune alpha=0.01 steps=20 val=0.634
+  [   397s] seed 1 maml: alpha=0.05 val=0.733
+  [   418s] seed 1 pooled: fine-tune alpha=0.01 steps=20 val=0.694
+  [   593s] seed 2 maml: alpha=0.05 val=0.719
+  [   618s] seed 2 pooled: fine-tune alpha=0.01 steps=20 val=0.678
+
+===== fold 1: train 10 faults, validate ['Electric_3', 'Bearing_3', 'WorkRoll_3'], TEST ['Electric_2', 'Bearing_2', 'WorkRoll_2']
+  [   819s] seed 0 maml: alpha=0.05 val=0.774
+  [   848s] seed 0 pooled: fine-tune alpha=0.1 steps=20 val=0.751
+  [  1041s] seed 1 maml: alpha=0.05 val=0.790
+  [  1066s] seed 1 pooled: fine-tune alpha=0.1 steps=20 val=0.771
+  [  1250s] seed 2 maml: alpha=0.05 val=0.759
+  [  1280s] seed 2 pooled: fine-tune alpha=0.01 steps=20 val=0.760
+
+===== fold 2: train 10 faults, validate ['Electric_4', 'Bearing_4', 'WorkRoll_4'], TEST ['Electric_3', 'Bearing_3', 'WorkRoll_3']
+  [  1485s] seed 0 maml: alpha=0.05 val=0.705
+  [  1509s] seed 0 pooled: fine-tune alpha=0.01 steps=20 val=0.697
+  [  1695s] seed 1 maml: alpha=0.05 val=0.732
+  [  1721s] seed 1 pooled: fine-tune alpha=0.1 steps=20 val=0.686
+  [  1934s] seed 2 maml: alpha=0.05 val=0.719
+  [  1957s] seed 2 pooled: fine-tune alpha=0.01 steps=20 val=0.708
+
+===== fold 3: train 10 faults, validate ['Electric_5', 'Bearing_5', 'WorkRoll_5'], TEST ['Electric_4', 'Bearing_4', 'WorkRoll_4']
+  [  2127s] seed 0 maml: alpha=0.01 val=0.618
+  [  2150s] seed 0 pooled: fine-tune alpha=0.01 steps=20 val=0.614
+  [  2318s] seed 1 maml: alpha=0.01 val=0.597
+  [  2344s] seed 1 pooled: fine-tune alpha=0.1 steps=20 val=0.570
+  [  2514s] seed 2 maml: alpha=0.05 val=0.597
+  [  2551s] seed 2 pooled: fine-tune alpha=0.01 steps=20 val=0.562
+
+===== fold 4: train 10 faults, validate ['Electric_1', 'Bearing_1', 'WorkRoll_1'], TEST ['Electric_5', 'Bearing_5', 'WorkRoll_5']
+  [  2695s] seed 0 maml: alpha=0.01 val=0.759
+  [  2717s] seed 0 pooled: fine-tune alpha=0.01 steps=20 val=0.744
+  [  2860s] seed 1 maml: alpha=0.05 val=0.843
+  [  2881s] seed 1 pooled: fine-tune alpha=0.01 steps=20 val=0.803
+  [  3019s] seed 2 maml: alpha=0.01 val=0.812
+  [  3041s] seed 2 pooled: fine-tune alpha=0.01 steps=20 val=0.806
+
+===== stand aug=False summary=True: mean AUPRC over held-out faults and seeds
+Max |z| (no fault labels)     K=1: 0.897  K=5: 0.897  K=10: 0.897
+LogReg on support             K=1: 0.351  K=5: 0.894  K=10: 0.979
+Pooled, no adaptation         K=1: 0.580  K=5: 0.580  K=10: 0.580
+Pooled + fine-tune            K=1: 0.590  K=5: 0.739  K=10: 0.803
+MAML                          K=1: 0.615  K=5: 0.779  K=10: 0.816
+done in 3046s

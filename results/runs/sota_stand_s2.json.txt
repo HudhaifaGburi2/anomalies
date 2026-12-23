@@ -1,0 +1,28 @@
+setting=stand aug=True summary=True seeds=0..2: 16 faults (smallest support pool 27), 48 inputs, 66126 train / 5000 validation / 5000 test normal coils
+
+===== fold 0: TEST ['Electric_1', 'Bearing_1', 'WorkRoll_1']
+  [   428s] seed 2: MAML a=0.05 val=0.998 | ANIL a=0.5 val=0.998 | FT a=0.1 steps=20
+  [   855s] seed 3: MAML a=0.01 val=0.983 | ANIL a=0.5 val=0.994 | FT a=0.1 steps=20
+
+===== fold 1: TEST ['Electric_2', 'Bearing_2', 'WorkRoll_2']
+  [  1288s] seed 2: MAML a=0.01 val=0.994 | ANIL a=0.5 val=1.000 | FT a=0.01 steps=5
+  [  1631s] seed 3: MAML a=0.05 val=0.998 | ANIL a=0.5 val=0.999 | FT a=0.01 steps=20
+
+===== fold 2: TEST ['Electric_3', 'Bearing_3', 'WorkRoll_3']
+  [  1958s] seed 2: MAML a=0.05 val=0.997 | ANIL a=0.5 val=0.999 | FT a=0.01 steps=5
+  [  2286s] seed 3: MAML a=0.01 val=0.992 | ANIL a=0.5 val=0.997 | FT a=0.01 steps=20
+
+===== fold 3: TEST ['Electric_4', 'Bearing_4', 'WorkRoll_4']
+  [  2607s] seed 2: MAML a=0.01 val=0.939 | ANIL a=0.05 val=0.943 | FT a=0.01 steps=20
+  [  2933s] seed 3: MAML a=0.01 val=0.944 | ANIL a=0.05 val=0.952 | FT a=0.01 steps=20
+
+===== fold 4: TEST ['Electric_5', 'Bearing_5', 'WorkRoll_5']
+  [  3259s] seed 2: MAML a=0.01 val=0.999 | ANIL a=0.5 val=1.000 | FT a=0.01 steps=20
+  [  3583s] seed 3: MAML a=0.01 val=1.000 | ANIL a=0.5 val=1.000 | FT a=0.01 steps=20
+
+mean over faults and seeds  [AUPRC AUROC F1max TPR@1%FPR]
+MAML                        K=1: 0.982 0.998 0.966 0.980  K=5: 0.985 0.998 0.970 0.982  K=10: 0.986 0.998 0.971 0.985
+ANIL                        K=1: 0.982 0.998 0.970 0.979  K=5: 0.992 0.999 0.982 0.992  K=10: 0.993 0.999 0.983 0.992
+Pooled, no adaptation       K=1: 0.982 0.998 0.965 0.979  K=5: 0.982 0.998 0.965 0.979  K=10: 0.982 0.998 0.965 0.979
+Pooled + fine-tune          K=1: 0.983 0.998 0.965 0.979  K=5: 0.984 0.998 0.967 0.981  K=10: 0.986 0.998 0.969 0.984
+done in 3587s
