@@ -1,0 +1,202 @@
+% ==================================================================
+% Recent references (2022--2026) for the LNCS minor revision.
+% All DOIs checked against https://api.crossref.org/works/<doi> on 2026-12-23.
+% Part A: existing, previously uncited entries (keys unchanged).
+% Part B: new 2023--2026 entries.
+% ==================================================================
+
+% ---------------- Part A ----------------
+
+% VERIFIED via crossref ; relevance: related work -- gradient-based meta-learning for few-shot industrial fault diagnosis, direct precedent for MAML on scarce fault data.
+@article{hu2022tsml,
+  author  = {Hu, Yidan and Liu, Ruonan and Li, Xianling and Chen, Dongyue and Hu, Qinghua},
+  title   = {Task-Sequencing Meta Learning for Intelligent Few-Shot Fault Diagnosis With Limited Data},
+  journal = {IEEE Transactions on Industrial Informatics},
+  volume  = {18},
+  number  = {6},
+  pages   = {3894--3904},
+  year    = {2022},
+  doi     = {10.1109/TII.2021.3112504}
+}
+
+% VERIFIED via crossref ; relevance: intro / dataset -- prior work by the TCM data owners on the same cold-rolling process (roll wear, autoencoder baseline).
+@inproceedings{jakubowski2022rollwear,
+  author    = {Jakubowski, Jakub and Stanisz, Przemys{\l}aw and Bobek, Szymon and Nalepa, Grzegorz J.},
+  title     = {Roll Wear Prediction in Strip Cold Rolling with Physics-Informed Autoencoder and Counterfactual Explanations},
+  booktitle = {2022 IEEE 9th International Conference on Data Science and Advanced Analytics (DSAA)},
+  pages     = {1--10},
+  publisher = {IEEE},
+  year      = {2022},
+  doi       = {10.1109/DSAA54385.2022.10032357}
+}
+
+% VERIFIED via crossref ; relevance: intro -- Industry 5.0 framing (human-centric, resilient production) motivating adaptive, low-label monitoring.
+@article{leng2022industry50,
+  author  = {Leng, Jiewu and Sha, Weinan and Wang, Baicun and Zheng, Pai and Zhuang, Cunbo and Liu, Qiang and Wuest, Thorsten and Mourtzis, Dimitris and Wang, Lihui},
+  title   = {Industry 5.0: Prospect and retrospect},
+  journal = {Journal of Manufacturing Systems},
+  volume  = {65},
+  pages   = {279--295},
+  year    = {2022},
+  doi     = {10.1016/j.jmsy.2022.09.017}
+}
+
+% VERIFIED via crossref ; relevance: related work -- recent review of deep-learning anomaly detection in Industry 4.0 (application fields, sensors, algorithms).
+@article{liso2024industry40ad,
+  author  = {Liso, Adriano and Cardellicchio, Angelo and Patruno, Cosimo and Nitti, Massimiliano and Ardino, Pierfrancesco and Stella, Ettore and Ren{\`o}, Vito},
+  title   = {A Review of Deep Learning-Based Anomaly Detection Strategies in {Industry 4.0} Focused on Application Fields, Sensing Equipment, and Algorithms},
+  journal = {IEEE Access},
+  volume  = {12},
+  pages   = {93911--93923},
+  year    = {2024},
+  doi     = {10.1109/ACCESS.2024.3424488}
+}
+
+% VERIFIED via crossref ; relevance: methods / discussion -- large benchmark showing simple baselines often rival deep detectors; supports including Max|z|, IF and autoencoder baselines.
+@article{schmidl2022tseval,
+  author  = {Schmidl, Sebastian and Wenig, Phillip and Papenbrock, Thorsten},
+  title   = {Anomaly Detection in Time Series: A Comprehensive Evaluation},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {15},
+  number  = {9},
+  pages   = {1779--1797},
+  year    = {2022},
+  doi     = {10.14778/3538598.3538602}
+}
+
+% VERIFIED via crossref ; relevance: related work -- meta-learning for early fault detection, closest task formulation to few-shot anomaly identification.
+@article{song2024efd,
+  author  = {Song, Wenbin and Wu, Di and Shen, Weiming and Boulet, Benoit},
+  title   = {Early fault detection for rolling bearings: A meta-learning approach},
+  journal = {IET Collaborative Intelligent Manufacturing},
+  volume  = {6},
+  number  = {2},
+  pages   = {e12103},
+  year    = {2024},
+  doi     = {10.1049/cim2.12103}
+}
+
+% VERIFIED via crossref ; relevance: related work -- few-shot fast-adaptive anomaly detection (NeurIPS), general-ML counterpart of the adaptation setting.
+@inproceedings{wang2022fsad,
+  author    = {Wang, Ze and Zhou, Yipin and Wang, Rui and Lin, Tsung-Yu and Shah, Ashish and Lim, Ser Nam},
+  title     = {Few-Shot Fast-Adaptive Anomaly Detection},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022)},
+  pages     = {4957--4970},
+  year      = {2022},
+  doi       = {10.52202/068431-0358}
+}
+
+% VERIFIED via crossref ; relevance: intro / related work -- review of fault diagnosis under small and imbalanced data, motivating the few-label regime.
+@article{zhang2022smallimbalanced,
+  author  = {Zhang, Tianci and Chen, Jinglong and Li, Fudong and Zhang, Kaiyu and Lv, Haixin and He, Shuilong and Xu, Enyong},
+  title   = {Intelligent fault diagnosis of machines with small \& imbalanced data: A state-of-the-art review and possible extensions},
+  journal = {ISA Transactions},
+  volume  = {119},
+  pages   = {152--171},
+  year    = {2022},
+  doi     = {10.1016/j.isatra.2021.02.042}
+}
+
+% VERIFIED via crossref ; relevance: related work -- MAML applied to few-shot industrial (pump) anomaly detection; closest methodological precedent.
+@article{zou2023pump,
+  author  = {Zou, Fengqian and Sang, Shengtian and Jiang, Ming and Li, Xiaoming and Zhang, Haifeng},
+  title   = {Few-shot pump anomaly detection via {Diff-WRN}-based model-agnostic meta-learning strategy},
+  journal = {Structural Health Monitoring},
+  volume  = {22},
+  number  = {4},
+  pages   = {2674--2687},
+  year    = {2023},
+  doi     = {10.1177/14759217221132114}
+}
+
+% ---------------- Part B (new) ----------------
+
+% VERIFIED via crossref ; relevance: related work / methods -- survey of weakly supervised (few labelled anomaly) deep detection; positions DevNet and the few-label regime of the paper.
+@inproceedings{pang2023weakly,
+  author    = {Pang, Guansong and Shen, Chunhua and Jin, Huidong and van den Hengel, Anton},
+  title     = {Deep Weakly-supervised Anomaly Detection},
+  booktitle = {Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '23)},
+  pages     = {1795--1807},
+  year      = {2023},
+  doi       = {10.1145/3580305.3599302}
+}
+
+% VERIFIED via crossref ; relevance: methods / discussion -- taxonomy of anomaly-detection evaluation metrics; justifies PR-AUC / threshold-based reporting under heavy imbalance.
+@article{sorbo2024metricmaze,
+  author  = {S{\o}rb{\o}, Sondre and Ruocco, Massimiliano},
+  title   = {Navigating the metric maze: a taxonomy of evaluation metrics for anomaly detection in time series},
+  journal = {Data Mining and Knowledge Discovery},
+  volume  = {38},
+  number  = {3},
+  pages   = {1027--1068},
+  year    = {2024},
+  doi     = {10.1007/s10618-023-00988-8}
+}
+
+% VERIFIED via crossref ; relevance: intro / related work -- review of small-data challenges in PHM (transfer, meta-learning, augmentation), frames the data-scarcity problem.
+@article{li2024smalldata,
+  author  = {Li, Chuanjiang and Li, Shaobo and Feng, Yixiong and Gryllias, Konstantinos and Gu, Fengshou and Pecht, Michael},
+  title   = {Small data challenges for intelligent prognostics and health management: a review},
+  journal = {Artificial Intelligence Review},
+  volume  = {57},
+  number  = {8},
+  pages   = {214},
+  year    = {2024},
+  doi     = {10.1007/s10462-024-10820-4}
+}
+
+% VERIFIED via crossref ; relevance: related work -- up-to-date survey of deep time-series anomaly detection (reconstruction, forecasting, contrastive families), context for the autoencoder baseline.
+@article{zamanzadeh2025tsadsurvey,
+  author  = {Zamanzadeh Darban, Zahra and Webb, Geoffrey I. and Pan, Shirui and Aggarwal, Charu and Salehi, Mahsa},
+  title   = {Deep Learning for Time Series Anomaly Detection: A Survey},
+  journal = {ACM Computing Surveys},
+  volume  = {57},
+  number  = {1},
+  pages   = {1--42},
+  year    = {2025},
+  doi     = {10.1145/3691338}
+}
+
+% VERIFIED via crossref ; relevance: intro / related work -- recent survey of deep-learning architectures for predictive maintenance.
+@article{li2024pdmsurvey,
+  author  = {Li, Zhe and He, Qian and Li, Jingyue},
+  title   = {A survey of deep learning-driven architecture for predictive maintenance},
+  journal = {Engineering Applications of Artificial Intelligence},
+  volume  = {133},
+  pages   = {108285},
+  year    = {2024},
+  doi     = {10.1016/j.engappai.2024.108285}
+}
+
+% VERIFIED via crossref ; relevance: intro / discussion -- human-centric AI for Industry 5.0; supports the human-in-the-loop, few-label adaptation argument.
+@article{yan2025hcai,
+  author  = {Yan, Jiahe and Liu, Zean and Leng, Jiewu and Zhao, J. Leon and Chen, Chong and Zhang, Ding and Tao, Yong and Wang, Yiwei and Liu, Tingyu and Zhang, Chao and Tong, Yifei and Mourtzis, Dimitris and Wang, Lihui},
+  title   = {Human-centric artificial intelligence towards {Industry 5.0}: retrospect and prospect},
+  journal = {Journal of Industrial Information Integration},
+  volume  = {47},
+  pages   = {100903},
+  year    = {2025},
+  doi     = {10.1016/j.jii.2025.100903}
+}
+
+% VERIFIED via crossref ; relevance: related work -- recent semi-supervised meta-learning for few-shot fault diagnosis under varying working conditions (cross-condition adaptation, cf. coil/regime shift).
+@article{liu2025fewshotbearing,
+  author  = {Liu, Zhen and Peng, Zhenrui},
+  title   = {Few-shot bearing fault diagnosis by semi-supervised meta-learning with graph convolutional neural network under variable working conditions},
+  journal = {Measurement},
+  volume  = {240},
+  pages   = {115402},
+  year    = {2025},
+  doi     = {10.1016/j.measurement.2024.115402}
+}
+
+% VERIFIED via crossref ; relevance: related work -- MAML for few-shot anomaly detection on multivariate telemetry; very recent cross-domain evidence for the paper's approach.
+@article{liu2026telemetry,
+  author  = {Liu, Qie and Li, Jiaxi and Zhou, Wujun and Tan, Senyan and Li, Wenbo},
+  title   = {Few-shot anomaly detection for aerospace telemetry data based on model-agnostic meta-learning},
+  journal = {Aerospace Science and Technology},
+  volume  = {177},
+  pages   = {111972},
+  year    = {2026},
+  doi     = {10.1016/j.ast.2026.111972}
+}

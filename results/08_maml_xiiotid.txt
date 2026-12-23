@@ -1,0 +1,89 @@
+16 attack tasks, 79 features. Folds of held-out attacks:
+  fold 0 ['Modbus_register_reading', 'Dictionary', 'Scanning_vulnerability', 'Discovering_resources']
+  fold 1 ['MQTT_cloud_broker_subscription', 'crypto-ransomware', 'Reverse_shell', 'RDOS']
+  fold 2 ['fuzzing', 'C&C', 'TCP Relay', 'Generic_scanning']
+  fold 3 ['False_data_injection', 'Exfiltration', 'BruteForce', 'insider_malcious']
+
+===== fold 0: meta-train on 10 attacks, validate on ['MQTT_cloud_broker_subscription', 'fuzzing'], TEST on unseen ['Modbus_register_reading', 'Dictionary', 'Scanning_vulnerability', 'Discovering_resources']
+  --- what one adaptation looks like BEFORE any meta-training (random theta):
+    [untrained] unseen attack 'Modbus_register_reading', support = 5 attack + 50 normal flows, alpha=0.01
+      support loss at each inner step: 1.321 -> 1.236 -> 1.161 -> 1.095 -> 1.035
+      query loss 0.846 -> 0.633 | query AUPRC 0.796 -> 0.854 | weights moved by 0.8% of their norm
+  --- meta-training (MAML). Watch the gap between BEFORE and AFTER: the init is learning to be adaptable.
+    alpha = 0.01
+      iter   200 | query loss BEFORE adapting 0.176 -> AFTER 0.119 | val AUPRC (unseen attacks, adapted) 0.694
+      iter   400 | query loss BEFORE adapting 0.044 -> AFTER 0.031 | val AUPRC (unseen attacks, adapted) 0.719
+      iter   600 | query loss BEFORE adapting 0.040 -> AFTER 0.024 | val AUPRC (unseen attacks, adapted) 0.719
+      iter   800 | query loss BEFORE adapting 0.078 -> AFTER 0.020 | val AUPRC (unseen attacks, adapted) 0.721
+      iter  1000 | query loss BEFORE adapting 0.086 -> AFTER 0.017 | val AUPRC (unseen attacks, adapted) 0.712
+      iter  1200 | query loss BEFORE adapting 0.120 -> AFTER 0.019 | val AUPRC (unseen attacks, adapted) 0.704
+      iter  1400 | query loss BEFORE adapting 0.072 -> AFTER 0.016 | val AUPRC (unseen attacks, adapted) 0.707
+      iter  1600 | query loss BEFORE adapting 0.109 -> AFTER 0.015 | val AUPRC (unseen attacks, adapted) 0.708
+      iter  1800 | query loss BEFORE adapting 0.119 -> AFTER 0.014 | val AUPRC (unseen attacks, adapted) 0.712
+      iter  2000 | query loss BEFORE adapting 0.131 -> AFTER 0.012 | val AUPRC (unseen attacks, adapted) 0.690
+    alpha = 0.05
+      iter   200 | query loss BEFORE adapting 0.388 -> AFTER 0.085 | val AUPRC (unseen attacks, adapted) 0.800
+      iter   400 | query loss BEFORE adapting 0.608 -> AFTER 0.026 | val AUPRC (unseen attacks, adapted) 0.794
+      iter   600 | query loss BEFORE adapting 0.779 -> AFTER 0.018 | val AUPRC (unseen attacks, adapted) 0.797
+      iter   800 | query loss BEFORE adapting 0.939 -> AFTER 0.014 | val AUPRC (unseen attacks, adapted) 0.805
+      iter  1000 | query loss BEFORE adapting 1.051 -> AFTER 0.012 | val AUPRC (unseen attacks, adapted) 0.822
+      iter  1200 | query loss BEFORE adapting 1.262 -> AFTER 0.011 | val AUPRC (unseen attacks, adapted) 0.833
+      iter  1400 | query loss BEFORE adapting 1.272 -> AFTER 0.009 | val AUPRC (unseen attacks, adapted) 0.834
+      iter  1600 | query loss BEFORE adapting 1.353 -> AFTER 0.010 | val AUPRC (unseen attacks, adapted) 0.836
+      iter  1800 | query loss BEFORE adapting 1.515 -> AFTER 0.010 | val AUPRC (unseen attacks, adapted) 0.848
+      iter  2000 | query loss BEFORE adapting 1.570 -> AFTER 0.008 | val AUPRC (unseen attacks, adapted) 0.843
+  --- the same episode AFTER training:
+    [MAML init] unseen attack 'Modbus_register_reading', support = 5 attack + 50 normal flows, alpha=0.05
+      support loss at each inner step: 13.981 -> 0.508 -> 0.228 -> 0.149 -> 0.114
+      query loss 5.105 -> 0.111 | query AUPRC 0.318 -> 0.999 | weights moved by 8.0% of their norm
+    [pooled init] unseen attack 'Modbus_register_reading', support = 5 attack + 50 normal flows, alpha=0.1
+      support loss at each inner step: 11.700 -> 6.204 -> 0.893 -> 0.103 -> 0.046
+      query loss 4.412 -> 0.047 | query AUPRC 0.239 -> 0.999 | weights moved by 19.6% of their norm
+  [  148s] seed 0: MAML alpha=0.05 (val 0.848) | fine-tune alpha=0.1, steps=20 (val 0.803)
+  [  302s] seed 1: MAML alpha=0.05 (val 0.830) | fine-tune alpha=0.1, steps=20 (val 0.814)
+  [  459s] seed 2: MAML alpha=0.05 (val 0.826) | fine-tune alpha=0.1, steps=20 (val 0.818)
+
+===== fold 1: meta-train on 10 attacks, validate on ['Modbus_register_reading', 'fuzzing'], TEST on unseen ['MQTT_cloud_broker_subscription', 'crypto-ransomware', 'Reverse_shell', 'RDOS']
+  [  616s] seed 0: MAML alpha=0.05 (val 0.821) | fine-tune alpha=0.1, steps=20 (val 0.809)
+  [  773s] seed 1: MAML alpha=0.05 (val 0.830) | fine-tune alpha=0.1, steps=5 (val 0.831)
+  [  928s] seed 2: MAML alpha=0.05 (val 0.838) | fine-tune alpha=0.1, steps=20 (val 0.812)
+
+===== fold 2: meta-train on 10 attacks, validate on ['Modbus_register_reading', 'MQTT_cloud_broker_subscription'], TEST on unseen ['fuzzing', 'C&C', 'TCP Relay', 'Generic_scanning']
+  [ 1080s] seed 0: MAML alpha=0.05 (val 0.997) | fine-tune alpha=0.1, steps=5 (val 0.995)
+  [ 1236s] seed 1: MAML alpha=0.05 (val 0.998) | fine-tune alpha=0.1, steps=20 (val 0.986)
+  [ 1392s] seed 2: MAML alpha=0.05 (val 0.983) | fine-tune alpha=0.1, steps=20 (val 0.970)
+
+===== fold 3: meta-train on 10 attacks, validate on ['Modbus_register_reading', 'MQTT_cloud_broker_subscription'], TEST on unseen ['False_data_injection', 'Exfiltration', 'BruteForce', 'insider_malcious']
+  [ 1547s] seed 0: MAML alpha=0.05 (val 0.983) | fine-tune alpha=0.1, steps=5 (val 0.980)
+  [ 1699s] seed 1: MAML alpha=0.05 (val 0.980) | fine-tune alpha=0.1, steps=5 (val 0.984)
+  [ 1852s] seed 2: MAML alpha=0.05 (val 0.955) | fine-tune alpha=0.1, steps=20 (val 0.942)
+
+===== RESULTS: AUPRC on attack types never seen in training (16 attacks, 3 seeds, 5 support draws)
+method                                 K=1             K=5            K=10
+LogReg on support only        0.816±0.000     0.924±0.000     0.939±0.000 
+Pooled, no adaptation         0.577±0.010     0.577±0.010     0.577±0.010 
+Pooled + fine-tune            0.878±0.009     0.928±0.004     0.935±0.012 
+MAML                          0.899±0.008     0.938±0.004     0.947±0.005 
+
+per attack at K=5 (mean over seeds):
+attack                            LogReg on support only   Pooled, no adaptation      Pooled + fine-tune                    MAML
+Modbus_register_reading                            1.000                   0.161                   0.999                   0.999
+Dictionary                                         0.996                   0.845                   0.995                   0.999
+Scanning_vulnerability                             0.745                   0.956                   0.954                   0.953
+Discovering_resources                              0.702                   0.516                   0.753                   0.699
+MQTT_cloud_broker_subscription                     0.985                   0.924                   0.992                   0.999
+crypto-ransomware                                  0.958                   0.590                   0.961                   0.949
+Reverse_shell                                      0.992                   0.949                   0.987                   0.995
+RDOS                                               0.999                   0.633                   1.000                   1.000
+fuzzing                                            0.549                   0.053                   0.501                   0.595
+C&C                                                0.937                   0.568                   0.922                   0.920
+TCP Relay                                          0.965                   0.657                   0.959                   0.978
+Generic_scanning                                   1.000                   0.996                   0.998                   0.999
+False_data_injection                               0.999                   0.184                   0.999                   0.998
+Exfiltration                                       0.993                   0.190                   0.970                   0.979
+BruteForce                                         0.995                   0.877                   0.978                   0.987
+insider_malcious                                   0.977                   0.138                   0.886                   0.960
+K=1: MAML minus fine-tune per attack: mean +0.021, MAML better on 9/16, worse on 1/16
+K=5: MAML minus fine-tune per attack: mean +0.010, MAML better on 3/16, worse on 2/16
+K=10: MAML minus fine-tune per attack: mean +0.012, MAML better on 4/16, worse on 2/16
+done in 1863s

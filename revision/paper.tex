@@ -1,0 +1,224 @@
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{color}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
+%
+\DeclareMathOperator{\sign}{sign}
+\newcommand{\sig}[1]{$^{#1}$}% significance marker (+/-) in tables
+\newcommand{\ci}[1]{$\pm$#1}% 95% CI in tables
+%
+\begin{document}
+%
+\title{An Adaptive Anomaly Identification in Industrial IoT Process using Model-Agnostic Meta-Learning (MAML)}
+%
+\titlerunning{Adaptive Anomaly Identification in IIoT using MAML}
+%
+\author{Adnan Nadeem\inst{1} \and Hudhaifa Gburi\inst{1}}
+%
+\authorrunning{A. Nadeem and H. Gburi}
+%
+\institute{Faculty of Computer and Information Systems, Islamic University of Madinah, Medina 42351, Saudi Arabia\\
+\email{lncs@springer.com}}
+%
+\maketitle
+%
+\begin{abstract}
+The Industrial Internet of Things (IIoT) integrates IoT sensors with AI models to manage industrial equipment. This enables efficient process management, including predictive maintenance. However, deploying IIoT poses challenges, particularly in identifying anomalies in manufacturing processes. We study adaptive anomaly detection for predictive maintenance in the steel industry on simulated IoT sensor data. Our method not only detects anomalies but also adapts to new types and variations of anomalies from a few labelled examples. We utilize the publicly available TCM steel tandem cold mill predictive maintenance dataset, with 51 features simulated by a mathematical model of the mill. After expressing each coil's measurements relative to the normal behaviour of its product, we train a neural-network detector with Model-Agnostic Meta-Learning (MAML) on fault types from four categories of anomalies, treating each fault type as a separate learning task. As a proof of concept, the evaluation shows that the detector identifies fault variations never seen during training with an area under the precision-recall curve (AUPRC) of 0.985, compared with 0.897 for a label-free deviation baseline; here, stand-permutation augmentation rather than adaptation drives performance. For an entirely unseen fault category, five labelled examples and five gradient steps yield an AUPRC of 0.917, compared with 0.874 without adaptation, 0.891 with fine-tuning, 0.878 for ANIL and 0.860 for DevNet; the label-free deviation baseline (0.897) is not significantly worse. These results indicate that, with few labelled examples, MAML can adapt an anomaly detector to new types of anomalies in just a few iterations.
+
+\keywords{Industrial Internet of Things \and Predictive Maintenance \and Anomaly Detection \and Meta-Learning \and MAML \and Few-Shot Learning \and Steel Manufacturing.}
+\end{abstract}
+%
+%
+\section{Introduction}
+
+The Industrial Internet of Things (IIoT) connects machines, sensors and control systems so that process data can be analysed continuously, and Industry~5.0 asks that the resulting AI systems be resilient and human-centric~\cite{leng2022industry50,yan2025hcai}. Predictive maintenance is one of the most valuable uses of this data: detecting abnormal process behaviour early avoids unplanned stoppages, scrap and damage to equipment~\cite{li2024pdmsurvey}.
+
+Steel cold rolling is a demanding case. A tandem cold mill reduces the strip thickness in consecutive stands, each with its own rolls, bearings and drive, and degraded bearings, a loss of motor efficiency or work-roll friction change forces, torques and power draws, often only slightly, at any stand~\cite{jakubowski2026frontiers}. Labelled faults are rare and the set of faults is not fixed: a known fault can appear at a new stand, and new fault categories after a change of equipment. A detector that cannot adapt to such \emph{new variations of anomalies} from a few confirmed examples must be retrained on data that does not yet exist. In data-science terms, this is a few-shot, extremely imbalanced learning problem under a shift of the anomaly distribution~\cite{zhang2022smallimbalanced,li2024smalldata}. Meta-learning practises, on many related tasks, how to become a good model from a few examples~\cite{hospedales2021survey}; Model-Agnostic Meta-Learning (MAML)~\cite{finn2017maml} learns an initialisation from which a few gradient steps on a small labelled support set yield a task-specific model.
+
+\paragraph{Objectives.} We ask whether gradient-based meta-learning can turn a few confirmed fault examples into a reliable detector for an anomaly type absent from training, and when it is worth its cost over simpler learners. On the public TCM benchmark~\cite{jakubowski2026frontiers}, with each fault type as a task, we aim (O1)~to formulate adaptive anomaly identification on multivariate IIoT process data as a meta-learning problem whose protocols separate \emph{new variations} (a known fault at an unseen stand) from \emph{new categories} of anomalies; (O2)~to quantify what MAML adds over unsupervised, weakly supervised, transfer-learning and other meta-learning detectors under one paired protocol; and (O3)~to identify the data-representation and task-design choices that make meta-learning work.
+
+\paragraph{Contributions.} (i)~A task formulation with product-relative inputs and two leave-out protocols; (ii)~evidence that naive meta-training memorises where faults occur~\cite{yin2020memorization}, and a stand-permutation meta-augmentation that removes this failure~\cite{rajendran2020metaaug}; (iii)~a comparison with ten baselines, from Isolation Forest and DevNet to fine-tuning and ANIL, over 10 seeds with up to four metrics, paired tests and bootstrap intervals; (iv)~an analysis of where meta-learning helps and where simpler methods suffice.
+
+\section{Related Work}
+
+\paragraph{Anomaly detection and predictive maintenance.} Deep models dominate anomaly detection~\cite{zamanzadeh2025tsadsurvey}, but labelled failures are scarce, so most predictive-maintenance detectors are unsupervised~\cite{serradilla2022dlpdm,li2024pdmsurvey}. Weakly supervised detectors such as DevNet learn from a few labelled anomalies~\cite{pang2019devnet,pang2023weakly} but are trained per task, and simple detectors often rival deep ones~\cite{schmidl2022tseval}. For cold rolling, Jakubowski et al.\ used variational autoencoders~\cite{jakubowski2022sensors} and explainable detectors~\cite{jakubowski2024iccs} and released TCM~\cite{jakubowski2024tcmdata}, on which unsupervised detectors are far from perfect~\cite{jakubowski2026frontiers}; failures and domain shifts in steel data streams are separated in~\cite{wojak2026shift}. To our knowledge, no published work applies few-shot or meta-learning to tandem cold-mill data.
+
+\paragraph{Meta-learning and few-shot fault detection.} First-order MAML avoids second derivatives~\cite{nichol2018firstorder}, ANIL attributes much of MAML's benefit to feature reuse~\cite{raghu2020anil}, and Prototypical Networks classify by distances to class prototypes~\cite{snell2017proto}. MAML has adapted detectors to unseen anomaly classes in images~\cite{wang2022fsad} and aerospace telemetry~\cite{liu2026telemetry}, and meta-learning fault diagnosis mostly targets vibration signals of bearings~\cite{liu2025fewshotbearing} and pumps~\cite{zou2023pump}; closest to our setting are the Tennessee Eastman process~\cite{li2025mvmt} and welding under new configurations~\cite{meng2023welding}. When tasks are not mutually exclusive, a meta-learner can memorise one function that solves all training tasks and ignore the support set~\cite{yin2020memorization}; meta-augmentation adds task randomness against this~\cite{rajendran2020metaaug}. We show that location-specific fault tasks trigger this problem and resolve it with a physically motivated augmentation.
+
+\section{Dataset and Problem Formulation}
+
+\paragraph{The TCM benchmark.} TCM~\cite{jakubowski2024tcmdata,jakubowski2026frontiers} (CC BY 4.0) is produced by a mathematical model of a five-stand tandem cold mill. Each coil has 51 features: five product descriptors (entry and exit thickness, width, entry and exit yield strength), eight per stand (work-roll diameter and mileage, reduction, speed, force, torque, gap, motor power) and six strip tensions. Four fault categories are simulated, a deviation of the reduction scheme (\emph{Reduction}), loss of motor efficiency (\emph{Electric}), increased bearing losses (\emph{Bearing}) and work-roll friction (\emph{WorkRoll}), the last three at each stand separately: 16 fault labels. Datasets 3--6 contain all of them (80,017 coils; 5--6 with drift of operating conditions); removing 90 coils with two labels leaves 76,126 normal and 3,801 faulty coils: 942 Reduction, and per stand 159--321 Electric, 91--208 Bearing and 175--233 WorkRoll.
+
+\paragraph{Preprocessing.} The same force can be normal for one product and abnormal for another, so each feature $x$ of a coil is expressed relative to its product~$p$ (entry and exit thickness, width, entry yield strength), using the mean $\mu_p$ and standard deviation $\sigma_p$ over the normal \emph{training} coils of the product and file,
+\begin{equation}
+  z = \sign(u)\,\log\bigl(1 + |u|\bigr), \qquad u = (x - \mu_p)/\sigma_p,
+  \label{eq:signedlog}
+\end{equation}
+where the logarithm compresses very large deviations. The five mileage counters only grow with time and are removed, leaving 46 features $z_1,\dots,z_{46}$, to which we append two order-free summaries,
+\begin{equation}
+  s_{\max} = \max_{j} |z_j|, \qquad
+  s_{\mathrm{top3}} = \tfrac{1}{3}\textstyle\sum_{j \in \mathcal{J}_3} |z_j|,
+  \label{eq:summary}
+\end{equation}
+where $\mathcal{J}_3$ indexes the three largest $|z_j|$, giving 48 inputs.
+
+\paragraph{Tasks and protocols.} A \emph{task} is the detection of one fault label against normal coils; an episode has a \emph{support set} of $K$ faulty and $10K$ normal coils, mirroring an engineer who has confirmed $K$ occurrences of a new fault, and a \emph{query set}. The \textbf{new-variation} protocol holds out the Electric, Bearing and WorkRoll faults of one stand, validates on those of the next stand and meta-trains on the other ten labels, so every category is seen in training but not at the test stand. The \textbf{new-category} protocol holds out all five labels of one category, validates on the stand-3 labels of the other two and trains on the remaining nine. Rotating the held-out stand (five folds) or category (three folds) gives the same 15 held-out faults in both protocols. For each held-out fault, 30\% of its coils form the support pool and 70\% the query, with 5,000 normal test coils; another 5,000 normal coils serve for model selection, and neither set enters the product statistics.
+
+\paragraph{Metrics.} Faults make up only 1--4\% of a query, so the primary metric is the area under the precision--recall curve (AUPRC), which, unlike the AUROC, penalises false alarms under heavy imbalance~\cite{sorbo2024metricmaze}. Because an operator acts on alarms at one threshold, we add the best F1 score and the recall at a 1\% false-alarm rate:
+\begin{align}
+  \mathrm{AUPRC} &= \textstyle\sum_{n} (R_n - R_{n-1})\, P_n, \label{eq:ap}\\
+  \mathrm{F1}_{\max} &= \max_{\tau}\, \frac{2P(\tau)R(\tau)}{P(\tau)+R(\tau)}, \qquad
+  \mathrm{TPR}_{1\%} = \max_{\tau}\,\bigl\{R(\tau) : \mathrm{FPR}(\tau) \le 0.01\bigr\}, \label{eq:thr}
+\end{align}
+with precision $P_n$ and recall $R_n$ at the $n$-th score threshold, and precision $P(\tau)$, recall $R(\tau)$ and false-positive rate $\mathrm{FPR}(\tau)$ at threshold~$\tau$.
+
+\section{Method}
+
+\paragraph{Design rationale.} Three properties of the problem motivate MAML. (1)~Labelled faults of a new type are few ($K \le 10$), so a detector must be \emph{adapted}, and MAML explicitly optimises the accuracy reached after a few gradient steps~\cite{finn2017maml}, whereas fine-tuning a pooled model optimises only for the training faults. (2)~Adaptation is a few gradient steps of an unchanged detector, which fits on edge hardware. (3)~Unlike metric-based~\cite{snell2017proto} or head-only adaptation~\cite{raghu2020anil}, it updates the whole decision function, which matters when a new category deviates in sensors the training faults never used. The baselines test whether labels (label-free detectors), pre-training (per-task learners), meta-training (transfer learning) and second-order, whole-network adaptation (other meta-learners) are needed.
+
+\paragraph{Detector and MAML.} The detector $f_\theta$ is a multilayer perceptron with two hidden layers of 64 ReLU units and one output logit. For a task with support set $S_i$ and query set $Q_i$, MAML~\cite{finn2017maml} starts from $\theta'_i = \theta$, applies the inner update~\eqref{eq:inner} $m = 5$ times, and learns $\theta$ by minimising the query loss of the \emph{adapted} parameters over meta-batches of $B$ tasks~\eqref{eq:outer}, differentiating through the inner updates (second order):
+\begin{align}
+  \theta'_i &\leftarrow \theta'_i - \alpha \nabla_{\theta'_i} \mathcal{L}_{w}\bigl(f_{\theta'_i}; S_i\bigr), \label{eq:inner}\\
+  \theta^{\star} &= \arg\min_{\theta}\; \tfrac{1}{B}\textstyle\sum_{i=1}^{B} \mathcal{L}_{1}\bigl(f_{\theta'_i(\theta)}; Q_i\bigr). \label{eq:outer}
+\end{align}
+$\mathcal{L}_w$ is the binary cross-entropy with faulty coils weighted by $w$,
+\begin{equation}
+  \mathcal{L}_w\bigl(f_{\theta}; S\bigr) = -\frac{1}{|S|} \sum_{(x,y) \in S}
+  \Bigl[\, w\, y \log \sigma\bigl(f_\theta(x)\bigr) + (1 - y) \log\bigl(1 - \sigma(f_\theta(x))\bigr) \Bigr],
+  \label{eq:wbce}
+\end{equation}
+with $y = 1$ for a faulty coil, $\sigma(\cdot)$ the logistic function, $w = 10$ on the support (balancing its 1:10 ratio) and $w = 1$ on the query. We use Adam ($\eta = 10^{-3}$, $B = 4$, 2,000 meta-iterations, gradient-norm clipping at 10), $K \in \{1, 5, 10\}$ per episode, and $\alpha \in \{0.01, 0.05\}$ chosen on the validation faults. A new fault is detected by applying~\eqref{eq:inner} to its support set.
+
+\paragraph{Stand-permutation augmentation.} Our fault tasks are not mutually exclusive: one network can detect all training faults without the support set by learning which sensors of which stands deviate~\cite{yin2020memorization}. As all stands carry the same measurements, in every training episode we draw a random permutation $\pi$ of $\{1,\dots,5\}$ and, with $\mathbf{z}^{(s)}$ the per-stand features of stand $s$ (work-roll diameter, reduction, speed, force, torque, gap, motor power, exit tension), set
+\begin{equation}
+  \tilde{\mathbf{z}}^{(s)} = \mathbf{z}^{(\pi(s))}, \qquad s = 1,\dots,5,
+  \label{eq:perm}
+\end{equation}
+in support and query. A fault then appears at a random stand, and the detector must infer from the support set where it manifests. This meta-augmentation~\cite{rajendran2020metaaug} is used for all pre-trained networks.
+
+\paragraph{Compared methods.} All methods use the same inputs and test episodes, the neural ones the same network. \emph{Label-free:} \textbf{Max $|z|$}, i.e.\ $s_{\max}$ of Eq.~\eqref{eq:summary}; \textbf{Isolation Forest}~\cite{liu2008iforest} (200 trees) and a deep \textbf{autoencoder} (48--32--8--32--48, reconstruction error), as used in cold rolling~\cite{jakubowski2022sensors,jakubowski2026frontiers}, both fitted to training normal coils. \emph{Per-task supervised:} \textbf{LogReg}, a class-balanced logistic regression on the support set, and \textbf{DevNet}~\cite{pang2019devnet}, trained from scratch (300 steps) on the $K$ faults, with the training normal coils as its unlabelled set, using the deviation loss
+\begin{equation}
+  \mathcal{L}_{\mathrm{dev}}(x) = (1 - y)\,|d(x)| + y\,\max\bigl(0,\, a - d(x)\bigr), \qquad d(x) = \bigl(f_\theta(x) - \mu_R\bigr)/\sigma_R,
+  \label{eq:devnet}
+\end{equation}
+with $\mu_R$, $\sigma_R$ the mean and standard deviation of 5,000 reference scores drawn from $\mathcal{N}(0,1)$ and $a = 5$. \emph{Transfer learning:} \textbf{Pooled}, the network trained on all training episodes and used without adaptation, and \textbf{Pooled + fine-tune (FT)} on the support set (step size $\{0.01, 0.1\}$, $\{5, 20\}$ steps, chosen on validation). \emph{Meta-learning:} \textbf{FOMAML}~\cite{nichol2018firstorder}; \textbf{ANIL}~\cite{raghu2020anil}, i.e.\ Eq.~\eqref{eq:inner} restricted to the output layer ($\alpha \in \{0.05, 0.5\}$); and \textbf{ProtoNet}~\cite{snell2017proto}, which embeds coils with the hidden layers $g_\theta$ and scores
+\begin{equation}
+  \mathrm{score}(x) = \bigl\lVert g_\theta(x) - \mathbf{c}_0 \bigr\rVert^2 - \bigl\lVert g_\theta(x) - \mathbf{c}_1 \bigr\rVert^2,
+  \qquad
+  \mathbf{c}_k = \frac{1}{|S^{k}|} \sum_{x' \in S^{k}} g_\theta(x'),
+  \label{eq:proto}
+\end{equation}
+where $S^{0}$ and $S^{1}$ are the normal and faulty coils of the support set.
+
+\paragraph{Setup and statistics.} Each method is trained per fold and seed (10 seeds), with checkpoints selected every 200 iterations by validation AUPRC after adaptation. For each held-out fault and $K$, five support sets are drawn and shared by all methods and seeds, so comparisons are paired. We test MAML against each method with the Wilcoxon signed-rank test over the 15 faults (each averaged over seeds and draws)~\cite{demsar2006stats}, Holm-corrected across the ten comparisons per $K$, and give a bootstrap 95\% interval over faults for the paired difference. Faults of one fold share a model, so we also report 95\% $t$-intervals over seeds, which reflect training variance.
+
+\section{Results}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:results} report AUPRC on the held-out faults and Table~\ref{tab:thr} the threshold metrics.
+
+\begin{table}[t]
+\centering
+\caption{AUPRC on unseen faults, mean over 15 held-out faults ($\pm$ 95\% CI over 10 seeds). \sig{+}/\sig{-}: MAML significantly better/worse (Wilcoxon over faults, Holm-adjusted over the ten comparisons, $p < 0.05$). Best per column in bold. Groups: label-free, per-task supervised, transfer, meta-learning. Methods not pre-trained on other faults give the same values in both protocols.}
+\label{tab:main}
+\setlength{\tabcolsep}{1.9pt}
+\scriptsize
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+ & \multicolumn{3}{c}{New variation} & \multicolumn{3}{c}{New category} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & $K=1$ & $K=5$ & $K=10$ & $K=1$ & $K=5$ & $K=10$ \\
+\midrule
+Max $|z|$        & 0.897\sig{+} & 0.897\sig{+} & 0.897\sig{+} & \textbf{0.897} & 0.897 & 0.897 \\
+Isol.\ Forest & 0.084\ci{.010}\sig{+} & 0.084\ci{.010}\sig{+} & 0.084\ci{.010}\sig{+} & 0.084\ci{.010}\sig{+} & 0.084\ci{.010}\sig{+} & 0.084\ci{.010}\sig{+} \\
+Autoencoder      & 0.504\ci{.005}\sig{+} & 0.504\ci{.005}\sig{+} & 0.504\ci{.005}\sig{+} & 0.504\ci{.005}\sig{+} & 0.504\ci{.005}\sig{+} & 0.504\ci{.005}\sig{+} \\
+\midrule
+LogReg           & 0.351\sig{+} & 0.894\sig{+} & 0.979\sig{+} & 0.351\sig{+} & 0.894 & \textbf{0.979}\sig{-} \\
+DevNet           & 0.442\ci{.036}\sig{+} & 0.860\ci{.017}\sig{+} & 0.941\ci{.008}\sig{+} & 0.442\ci{.036}\sig{+} & 0.860\ci{.017} & 0.941\ci{.008} \\
+\midrule
+Pooled           & 0.980\ci{.002} & 0.980\ci{.002}\sig{+} & 0.980\ci{.002}\sig{+} & 0.874\ci{.007}\sig{-} & 0.874\ci{.007}\sig{+} & 0.874\ci{.007}\sig{+} \\
+Pooled + FT      & 0.966\ci{.010}\sig{+} & 0.979\ci{.003}\sig{+} & 0.984\ci{.002}\sig{+} & 0.744\ci{.042}\sig{+} & 0.891\ci{.007}\sig{+} & 0.940\ci{.005}\sig{-} \\
+\midrule
+ProtoNet         & 0.976\ci{.005} & 0.992\ci{.001}\sig{-} & 0.992\ci{.001}\sig{-} & 0.670\ci{.019}\sig{+} & 0.816\ci{.015}\sig{+} & 0.831\ci{.015}\sig{+} \\
+FOMAML           & 0.977\ci{.003}\sig{+} & 0.981\ci{.002}\sig{+} & 0.983\ci{.002}\sig{+} & 0.864\ci{.016} & 0.895\ci{.006}\sig{+} & 0.906\ci{.007}\sig{+} \\
+ANIL             & \textbf{0.985}\ci{.002}\sig{-} & \textbf{0.993}\ci{.001}\sig{-} & \textbf{0.993}\ci{.001}\sig{-} & 0.794\ci{.032}\sig{+} & 0.878\ci{.018}\sig{+} & 0.887\ci{.018}\sig{+} \\
+MAML             & 0.981\ci{.004} & 0.985\ci{.003} & 0.987\ci{.003} & 0.855\ci{.013} & \textbf{0.917}\ci{.008} & 0.929\ci{.007} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=3.4in]{figures/fig_results.png}
+\caption{(a, b) AUPRC on unseen faults against the number $K$ of labelled faulty coils (mean and 95\% CI over 10 seeds; horizontal lines: methods that do not use the support set). (c, d) Paired AUPRC difference MAML minus method for each of the 15 held-out faults at $K = 5$ (small markers) and its mean with a bootstrap 95\% interval over faults (large marker); values above zero favour MAML.}
+\label{fig:results}
+\end{figure}
+
+\paragraph{New variations.} With stand permutation, a known fault category is detected almost perfectly at a stand where it was never seen: every pre-trained network exceeds 0.96 at $K = 1$, and the pooled network without adaptation reaches 0.980. MAML adds only 0.001--0.008, and the methods that change the pre-trained features least, ANIL (0.993 at $K = 5$) and ProtoNet (0.992), are significantly better. Here the augmentation, not the adaptation, does the work.
+
+\paragraph{New categories.} A never-seen category is much harder, and here whole-network adaptation matters. At $K = 5$, MAML reaches 0.917 and is significantly better than fine-tuning (0.891; better by more than 0.005 on 11 of 15 faults, worse on none), FOMAML (0.895), ANIL (0.878) and ProtoNet (0.816), whose adaptation is confined to features shaped by the training categories. With one example, fine-tuning lowers the pooled network's AUPRC from 0.874 to 0.744, whereas MAML degrades far less (0.855), though it stays significantly below the unadapted network. The window is narrow: at $K = 1$ Max $|z|$ is numerically better (0.897), from $K = 10$ LogReg (0.979), DevNet (0.941) and fine-tuning (0.940) overtake MAML, and MAML never differs significantly from Max $|z|$ (Holm-adjusted $p \ge 0.06$).
+
+\paragraph{State-of-the-art detectors.} Generic label-free detectors fail on these subtle faults (Isolation Forest 0.084, autoencoder 0.504), far below Max $|z|$ (0.897), which encodes the prior that a fault is a large deviation from the product's normal operation. DevNet needs about ten examples to be competitive (0.860 at $K = 5$, 0.941 at $K = 10$); at $K = 5$ MAML exceeds it by 0.057 (bootstrap 95\% interval $[0.019, 0.097]$, 10 wins, 3 losses), not significant after Holm correction ($p = 0.077$).
+
+\begin{table}[t]
+\centering
+\caption{Threshold metrics at $K = 5$ (mean $\pm$ 95\% CI over seeds; Eqs.~\eqref{eq:ap}--\eqref{eq:thr}). Isolation Forest and the autoencoder reach AUROC 0.816/0.924, F1$_{\max}$ 0.161/0.513 and TPR$_{1\%}$ 0.031/0.460; ProtoNet and FOMAML AUROC 0.999/0.998 (variation) and 0.972/0.983 (category).}
+\label{tab:thr}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+ & \multicolumn{3}{c}{New variation} & \multicolumn{3}{c}{New category} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & AUROC & F1$_{\max}$ & TPR$_{1\%}$ & AUROC & F1$_{\max}$ & TPR$_{1\%}$ \\
+\midrule
+Max $|z|$        & 0.974 & 0.887 & 0.871 & 0.974 & \textbf{0.887} & 0.871 \\
+LogReg           & 0.990 & 0.853 & 0.871 & \textbf{0.990} & 0.853 & 0.871 \\
+DevNet           & 0.980\ci{.004} & 0.824\ci{.015} & 0.839\ci{.018} & 0.980\ci{.004} & 0.824\ci{.015} & 0.839\ci{.018} \\
+Pooled           & 0.997\ci{.000} & 0.962\ci{.003} & 0.976\ci{.002} & 0.977\ci{.002} & 0.845\ci{.007} & 0.845\ci{.008} \\
+Pooled + FT      & 0.997\ci{.000} & 0.961\ci{.004} & 0.976\ci{.004} & 0.985\ci{.001} & 0.857\ci{.008} & 0.867\ci{.009} \\
+ANIL             & \textbf{0.999}\ci{.000} & \textbf{0.983}\ci{.002} & \textbf{0.992}\ci{.001} & 0.981\ci{.004} & 0.846\ci{.017} & 0.851\ci{.020} \\
+MAML             & 0.998\ci{.001} & 0.971\ci{.005} & 0.983\ci{.004} & 0.987\ci{.002} & 0.885\ci{.008} & \textbf{0.898}\ci{.010} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\paragraph{Threshold metrics and robustness.} The threshold metrics largely agree (Table~\ref{tab:thr}): on new categories, at 1\% false alarms MAML catches 89.8\% of the faulty coils, against 86.7\% for fine-tuning, 83.9\% for DevNet and 87.1\% for Max $|z|$, whose best F1 (0.887) matches MAML's (0.885). The advantage over fine-tuning is consistent across faults (Fig.~\ref{fig:results}d; bootstrap interval $[0.015, 0.038]$) and seeds (per-seed AUPRC 0.900--0.938, SD 0.012, all above the fine-tuning mean). Against Max $|z|$ and DevNet the per-fault differences change sign: the Electric faults, which shift the power draw only slightly, favour supervised detectors (DevNet best on three, 0.924--0.961; MAML 0.876--0.931; Max $|z|$ 0.747--0.820), whereas Max $|z|$ is best on nine of the ten Bearing and WorkRoll faults, which cause large single-sensor deviations and on five of which DevNet drops to 0.650--0.769. No method is best everywhere, but MAML is the most robust: its largest gap to the best method on any new-category fault is 0.073 (WorkRoll at stand 5), the smallest of all eleven methods, against 0.177 for Max $|z|$ and 0.240 for DevNet.
+
+\paragraph{Adaptation steps, cost and ablation.} On new categories at $K = 5$, MAML with a \emph{single} gradient step reaches 0.905, more than fine-tuning with 20 steps (0.893). Adapting MAML takes about 5\,ms on a CPU (two threads), fine-tuning 13--17\,ms, ProtoNet 1\,ms, LogReg 127--156\,ms and DevNet 460\,ms. An ablation at $K = 5$ (seeds 0--2) shows that the task design is essential. Without stand permutation and summary inputs, the detectors memorise where faults occur: on new variations the pooled network detects almost nothing (0.030), and MAML (0.358) is \emph{worse} than fine-tuning (0.619), because a learner that solves all training tasks without its support set has no reason to learn to adapt~\cite{yin2020memorization}. Stand permutation alone removes this failure (MAML 0.977, fine-tuning 0.959), whereas for new categories the summary inputs are decisive (MAML 0.586 $\to$ 0.852, fine-tuning 0.720 $\to$ 0.795). With both, MAML reaches 0.984 and 0.913, against 0.980 and 0.891 for fine-tuning.
+
+\section{Discussion and Limitations}
+
+The results support the central claim of this proof of concept in a specific regime. When a never-seen fault category appears and an engineer can label only a few occurrences, MAML is the most accurate learned detector at $K = 5$ (and at $K = 2$ among the methods of Fig.~\ref{fig:results}b), though not significantly above Max $|z|$; it needs one to five gradient steps and a few milliseconds, and is the most robust method across fault types. That it significantly exceeds fine-tuning of the same network with the same labels (better on 11 of 15 faults, worse on none) indicates that the gain comes from meta-learned adaptation, not from the labels alone. Meta-learning is not needed everywhere: for a known category at a new stand, the augmented pooled detector already generalises and ANIL and ProtoNet are slightly better, in line with the view that much of MAML's benefit there is feature reuse~\cite{raghu2020anil}; for a new category with about ten examples, a simple classifier is preferable.
+
+\paragraph{Implications.} The results suggest a staged deployment in the human-centric spirit of Industry~5.0~\cite{leng2022industry50,yan2025hcai}: a label-free deviation detector from the first day, MAML adaptation on site, in milliseconds on a CPU, once about five occurrences of a new fault are confirmed, run alongside the deviation detector, which fails on different faults, and a supervised classifier once about ten exist. For data science, tasks tied to physical locations make meta-learning memorise rather than adapt, permutation-based task augmentation may transfer to parallel production lines or wind farms, and label-free and pooled baselines are indispensable.
+
+\paragraph{Limitations.} \emph{Data quality:} TCM is generated by a mathematical model, so labels are exact and sensor noise, missing values, sensor failures and wrong maintenance records, common in real IIoT data, are absent. The product-relative normalisation needs some normal operation of each new product, and its offline per-file statistics partly normalise away the drift in datasets 5--6; coils with two faults were removed. F1$_{\max}$ and TPR$_{1\%}$ use thresholds set on test data and must be calibrated on normal coils in operation. \emph{Sample size:} each protocol has 15 held-out faults with 91--321 faulty coils each, and the new-category protocol only three categories. Faults of one fold share a model, so fewer than 15 comparisons are independent, and with fixed splits the seed intervals reflect training variance only. \emph{Generalisability:} we use one benchmark and one mill model with five identical stands, on which the stand permutation relies, static per-coil features without temporal context, and hyperparameters chosen on faults of the same benchmark; conclusions may change for larger networks or more dissimilar faults. Validation on measured mill data is the most important next step.
+
+\section{Conclusion}
+
+As a proof of concept on the TCM steel cold-rolling benchmark, a MAML-trained detector adapted to unseen fault types from a few labelled examples and gradient steps (O1). With five examples of a new fault category, it significantly outperformed fine-tuning, FOMAML, ANIL, ProtoNet, Isolation Forest and an autoencoder, numerically exceeded DevNet, and was the most robust method across faults, though not significantly better than the label-free Max $|z|$ (O2). Stand permutation and order-free summaries were both necessary, against memorisation of fault locations and for new categories (O3). Future work will use measured mill data and temporal context in an operator-in-the-loop system in the spirit of Industry~5.0.
+
+%
+% ---- Back matter -----------------------------------------------------------
+%
+\begin{credits}
+\subsubsection{Data and Code Availability.}
+The TCM data are openly available (CC BY 4.0)~\cite{jakubowski2024tcmdata}; the code is available from the authors on request.
+
+\subsubsection{\discintname}
+The authors have no competing interests to declare that are relevant to the content of this article.
+\end{credits}
+%
+\bibliographystyle{splncs04}
+\bibliography{refs}
+%
+\end{document}

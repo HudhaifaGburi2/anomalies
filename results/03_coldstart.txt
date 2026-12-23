@@ -1,0 +1,19 @@
+A) cold-start one-class per product: support = first N NORMAL rows of the product, query = rest. score=max|z|. mean AUPRC/AUROC over products
+ ds4 N=  2: own-std maxZ AUPRC nan AUROC nan | transferred-std maxZ AUPRC 0.879 AUROC 0.969
+ ds4 N=  5: own-std maxZ AUPRC 0.159 AUROC 0.588 | transferred-std maxZ AUPRC 0.911 AUROC 0.975
+ ds4 N= 10: own-std maxZ AUPRC 0.226 AUROC 0.629 | transferred-std maxZ AUPRC 0.933 AUROC 0.981
+ ds4 N= 20: own-std maxZ AUPRC 0.661 AUROC 0.871 | transferred-std maxZ AUPRC 0.938 AUROC 0.982
+ ds4 N= 50: own-std maxZ AUPRC 0.902 AUROC 0.975 | transferred-std maxZ AUPRC 0.941 AUROC 0.985
+ ds4 N=200: own-std maxZ AUPRC 0.953 AUROC 0.987 | transferred-std maxZ AUPRC 0.946 AUROC 0.986
+ ds6 N=  2: own-std maxZ AUPRC nan AUROC nan | transferred-std maxZ AUPRC 0.786 AUROC 0.931
+ ds6 N=  5: own-std maxZ AUPRC 0.156 AUROC 0.572 | transferred-std maxZ AUPRC 0.828 AUROC 0.942
+ ds6 N= 10: own-std maxZ AUPRC 0.310 AUROC 0.683 | transferred-std maxZ AUPRC 0.845 AUROC 0.950
+ ds6 N= 20: own-std maxZ AUPRC 0.574 AUROC 0.845 | transferred-std maxZ AUPRC 0.855 AUROC 0.951
+ ds6 N= 50: own-std maxZ AUPRC 0.861 AUROC 0.959 | transferred-std maxZ AUPRC 0.859 AUROC 0.954
+ ds6 N=200: own-std maxZ AUPRC 0.877 AUROC 0.962 | transferred-std maxZ AUPRC 0.867 AUROC 0.952
+B) drift check: ds5/ds6 per-product maxZ with support = first 200 normals, AUPRC on query split in time thirds
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-hg-Desktop-research-Maml-anomly/2b7825e3-95af-48ee-a315-c64a49897ad8/scratchpad/fs.py", line 31, in <module>
+    out.append([ap(c.y,z.loc[c.index]) if c.y.sum()>0 else np.nan for c in np.array_split(q,3)])
+                                          ^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'y'

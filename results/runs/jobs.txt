@@ -1,0 +1,16 @@
+--setting stand --aug --summary --methods all --sweeps --seed-start 0 --seeds 2 --out results/runs/main_stand_s0.json
+--setting stand --aug --summary --methods all --sweeps --seed-start 2 --seeds 2 --out results/runs/main_stand_s2.json
+--setting stand --aug --summary --methods all --sweeps --seed-start 4 --seeds 2 --out results/runs/main_stand_s4.json
+--setting stand --aug --summary --methods all --sweeps --seed-start 6 --seeds 2 --out results/runs/main_stand_s6.json
+--setting stand --aug --summary --methods all --sweeps --seed-start 8 --seeds 2 --out results/runs/main_stand_s8.json
+--setting family --aug --summary --methods all --sweeps --seed-start 0 --seeds 2 --out results/runs/main_family_s0.json
+--setting family --aug --summary --methods all --sweeps --seed-start 2 --seeds 2 --out results/runs/main_family_s2.json
+--setting family --aug --summary --methods all --sweeps --seed-start 4 --seeds 2 --out results/runs/main_family_s4.json
+--setting family --aug --summary --methods all --sweeps --seed-start 6 --seeds 2 --out results/runs/main_family_s6.json
+--setting family --aug --summary --methods all --sweeps --seed-start 8 --seeds 2 --out results/runs/main_family_s8.json
+--setting stand --methods core --seed-start 0 --seeds 3 --out results/runs/abl_stand_none.json
+--setting stand --aug --methods core --seed-start 0 --seeds 3 --out results/runs/abl_stand_aug.json
+--setting stand --summary --methods core --seed-start 0 --seeds 3 --out results/runs/abl_stand_summary.json
+--setting family --methods core --seed-start 0 --seeds 3 --out results/runs/abl_family_none.json
+--setting family --aug --methods core --seed-start 0 --seeds 3 --out results/runs/abl_family_aug.json
+--setting family --summary --methods core --seed-start 0 --seeds 3 --out results/runs/abl_family_summary.json

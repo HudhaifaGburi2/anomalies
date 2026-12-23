@@ -1,0 +1,34 @@
+shape (820834, 68)
+{'Normal': 421417, 'Attack': 399417}
+{'Normal': 421417, 'RDOS': 141261, 'Reconnaissance': 127590, 'Weaponization': 67260, 'Lateral _movement': 31596, 'Exfiltration': 22134, 'Tampering': 5122, 'C&C': 2863, 'Exploitation': 1133, 'crypto-ransomware': 458}
+{'Normal': 421417, 'RDOS': 141261, 'Scanning_vulnerability': 52852, 'Generic_scanning': 50277, 'BruteForce': 47241, 'MQTT_cloud_broker_subscription': 23524, 'Discovering_resources': 23148, 'Exfiltration': 22134, 'insider_malcious': 17447, 'Modbus_register_reading': 5953, 'False_data_injection': 5094, 'C&C': 2863, 'Dictionary': 2572, 'TCP Relay': 2119, 'fuzzing': 1313, 'Reverse_shell': 1016, 'crypto-ransomware': 458, 'MitM': 117, 'Fake_notification': 28}
+features 59 | NaN frac 0.0563
+subsample: 165533 rows, 18 attack types, train 115844 test 49689  (random flow split, not time-based)
+
+AUPRC (held-out attack vs normal on test rows; positives ~ 2401 each)
+attack                         seen  unseen | K-shot: support-only LR / pooled+support GBM             K=1             K=5            K=10
+BruteForce                    1.000   0.989 |                                               0.885/0.992     0.989/0.998     0.995/0.998  
+C&C                           0.979   0.447 |                                               0.414/0.629     0.805/0.733     0.849/0.775  
+Dictionary                    0.999   0.945 |                                               0.507/0.962     0.942/0.989     0.995/0.992  
+Discovering_resources         0.990   0.093 |                                               0.306/0.249     0.382/0.414     0.549/0.651  
+Exfiltration                  1.000   0.608 |                                               0.930/0.992     0.971/0.992     0.988/0.995  
+Fake_notification             0.524   0.396 |                                               0.986/0.613     0.990/0.926     0.981/0.956  
+False_data_injection          0.999   0.783 |                                               0.231/0.961     0.727/0.987     0.777/0.989  
+Generic_scanning              0.999   0.998 |                                               0.974/0.997     0.993/0.998     0.995/0.997  
+MQTT_cloud_broker_subscription  0.999   0.822 |                                               0.777/0.851     0.881/0.949     0.903/0.978  
+MitM                          0.305   0.008 |                                               0.043/0.026     0.284/0.073     0.347/0.259  
+Modbus_register_reading       1.000   0.080 |                                               0.260/0.719     0.619/0.994     0.878/0.992  
+
+(remaining 7 attack types, second invocation)
+RDOS                          1.000   0.356 |                                               0.993/0.714     0.998/0.949     0.999/0.987  
+Reverse_shell                 0.970   0.931 |                                               0.145/0.877     0.703/0.948     0.885/0.944  
+Scanning_vulnerability        1.000   0.984 |                                               0.463/0.979     0.942/0.982     0.971/0.987  
+TCP Relay                     0.942   0.481 |                                               0.138/0.705     0.848/0.744     0.907/0.774  
+crypto-ransomware             0.850   0.198 |                                               0.583/0.301     0.836/0.576     0.942/0.748  
+fuzzing                       0.807   0.011 |                                               0.067/0.014     0.201/0.045     0.258/0.152  
+insider_malcious              1.000   0.994 |                                               0.675/0.994     0.930/0.991     0.994/0.994  
+
+mean: seen 0.938 unseen 0.565 | K=1: LR 0.438 pooled+support 0.655 K=5: LR 0.780 pooled+support 0.748 K=10: LR 0.851 pooled+support 0.798
+attacks with unseen AUPRC < 0.5: ['RDOS', 'TCP Relay', 'crypto-ransomware', 'fuzzing']
+
+Overall over 18 attacks: seen 0.909 | unseen 0.562 | K=1: LR 0.521, pooled+support 0.699 | K=5: 0.780, 0.794 | K=10: 0.845, 0.843

@@ -1,0 +1,12 @@
+A2) per-family AUPRC (family vs normal), pooled over products; N=5 normals transferred-std maxZ vs N=200 own-std
+ ds4 N=5 transferred: {'Reduction': 0.948, 'Electric': 0.611, 'Bearing': 0.891, 'WorkRoll': 0.705}
+ ds4 N=200 own: {'Reduction': 0.987, 'Electric': 0.836, 'Bearing': 0.978, 'WorkRoll': 0.908}
+ ds6 N=5 transferred: {'Reduction': 0.741, 'Electric': 0.38, 'Bearing': 0.919, 'WorkRoll': 0.618}
+ ds6 N=200 own: {'Reduction': 0.785, 'Electric': 0.783, 'Bearing': 0.959, 'WorkRoll': 0.768}
+B) drift: per-product maxZ, support = first 200 normals, AUPRC on query time-thirds
+ ds4: early/mid/late AUPRC [0.947 0.96  0.948]
+ ds5: early/mid/late AUPRC [0.949 0.932 0.923]
+ ds6: early/mid/late AUPRC [0.943 0.857 0.901]
+C) zero-shot surrogate (GBR outputs<-inputs, trained on normals of OTHER products), max standardized residual, leave-products-out
+ ds4: mean AUPRC 0.446 AUROC 0.746  folds AUPRC [0.567 0.431 0.285 0.448 0.498]
+ ds6: mean AUPRC 0.502 AUROC 0.797  folds AUPRC [0.502 0.505 0.597 0.531 0.376]

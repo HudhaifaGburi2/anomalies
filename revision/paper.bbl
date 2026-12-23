@@ -1,0 +1,167 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{demsar2006stats}
+Dem{\v{s}}ar, J.: Statistical comparisons of classifiers over multiple data
+  sets. J. Mach. Learn. Res.  \textbf{7},  1--30 (2006)
+
+\bibitem{finn2017maml}
+Finn, C., Abbeel, P., Levine, S.: Model-agnostic meta-learning for fast
+  adaptation of deep networks. In: Proc. 34th Int. Conf. Mach. Learn. (ICML).
+  PMLR, vol.~70, pp. 1126--1135 (2017)
+
+\bibitem{hospedales2021survey}
+Hospedales, T.M., Antoniou, A., Micaelli, P., Storkey, A.J.: Meta-learning in
+  neural networks: a survey. IEEE Trans. Pattern Anal. Mach. Intell.
+  \textbf{44}(9),  5149--5169 (2022). \doi{10.1109/tpami.2021.3079209}
+
+\bibitem{jakubowski2024tcmdata}
+Jakubowski, J., Bobek, S., Nalepa, G.J.: {TCM}: Benchmark datasets for
+  predictive maintenance in steel manufacturing. Zenodo, dataset, version 1.0.0
+  (2024). \doi{10.5281/zenodo.11469702}
+
+\bibitem{jakubowski2026frontiers}
+Jakubowski, J., Bobek, S., Nalepa, G.J.: Benchmark datasets for predictive
+  maintenance challenges in steel manufacturing. Front. Artif. Intell.
+  \textbf{9},  1770922 (2026). \doi{10.3389/frai.2026.1770922}
+
+\bibitem{jakubowski2022sensors}
+Jakubowski, J., Stanisz, P., Bobek, S., Nalepa, G.J.: Anomaly detection in
+  asset degradation process using variational autoencoder and explanations.
+  Sensors  \textbf{22}(1), ~291 (2022). \doi{10.3390/s22010291}
+
+\bibitem{jakubowski2024iccs}
+Jakubowski, J., Stanisz, P., Bobek, S., Nalepa, G.J.: Assessment of explainable
+  anomaly detection for monitoring of cold rolling process. In: Computational
+  Science -- ICCS 2024. LNCS, vol. 14836, pp. 330--344. Springer, Cham (2024).
+  \doi{10.1007/978-3-031-63775-9_24}
+
+\bibitem{leng2022industry50}
+Leng, J., Sha, W., Wang, B., Zheng, P., Zhuang, C., Liu, Q., Wuest, T.,
+  Mourtzis, D., Wang, L.: Industry 5.0: prospect and retrospect. J. Manuf.
+  Syst.  \textbf{65},  279--295 (2022). \doi{10.1016/j.jmsy.2022.09.017}
+
+\bibitem{li2024smalldata}
+Li, C., Li, S., Feng, Y., Gryllias, K., Gu, F., Pecht, M.: Small data
+  challenges for intelligent prognostics and health management: a review.
+  Artif. Intell. Rev.  \textbf{57}(8), ~214 (2024).
+  \doi{10.1007/s10462-024-10820-4}
+
+\bibitem{li2025mvmt}
+Li, W., Nie, Y., Yang, F.: Multi-variable transformer-based meta-learning for
+  few-shot fault diagnosis of large-scale systems. Sensors  \textbf{25}(9),
+  ~2941 (2025). \doi{10.3390/s25092941}
+
+\bibitem{li2024pdmsurvey}
+Li, Z., He, Q., Li, J.: A survey of deep learning-driven architecture for
+  predictive maintenance. Eng. Appl. Artif. Intell.  \textbf{133},  108285
+  (2024). \doi{10.1016/j.engappai.2024.108285}
+
+\bibitem{liu2008iforest}
+Liu, F.T., Ting, K.M., Zhou, Z.H.: Isolation forest. In: Proc. 8th IEEE Int.
+  Conf. Data Mining (ICDM). pp. 413--422. IEEE (2008).
+  \doi{10.1109/icdm.2008.17}
+
+\bibitem{liu2026telemetry}
+Liu, Q., Li, J., Zhou, W., Tan, S., Li, W.: Few-shot anomaly detection for
+  aerospace telemetry data based on model-agnostic meta-learning. Aerosp. Sci.
+  Technol.  \textbf{177},  111972 (2026). \doi{10.1016/j.ast.2026.111972}
+
+\bibitem{liu2025fewshotbearing}
+Liu, Z., Peng, Z.: Few-shot bearing fault diagnosis by semi-supervised
+  meta-learning with graph convolutional neural network under variable working
+  conditions. Measurement  \textbf{240},  115402 (2025).
+  \doi{10.1016/j.measurement.2024.115402}
+
+\bibitem{meng2023welding}
+Meng, Y., Lu, K.C., Dong, Z., Li, S., Shao, C.: Explainable few-shot learning
+  for online anomaly detection in ultrasonic metal welding with varying
+  configurations. J. Manuf. Process.  \textbf{107},  345--355 (2023).
+  \doi{10.1016/j.jmapro.2023.10.047}
+
+\bibitem{nichol2018firstorder}
+Nichol, A., Achiam, J., Schulman, J.: On first-order meta-learning algorithms.
+  arXiv preprint arXiv:1803.02999 (2018),
+  \url{https://arxiv.org/abs/1803.02999}
+
+\bibitem{pang2019devnet}
+Pang, G., Shen, C., van~den Hengel, A.: Deep anomaly detection with deviation
+  networks. In: Proc. 25th ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.
+  (KDD). pp. 353--362. ACM (2019). \doi{10.1145/3292500.3330871}
+
+\bibitem{pang2023weakly}
+Pang, G., Shen, C., Jin, H., van~den Hengel, A.: Deep weakly-supervised anomaly
+  detection. In: Proc. 29th ACM SIGKDD Conf. Knowl. Discov. Data Min. (KDD).
+  pp. 1795--1807 (2023). \doi{10.1145/3580305.3599302}
+
+\bibitem{raghu2020anil}
+Raghu, A., Raghu, M., Bengio, S., Vinyals, O.: Rapid learning or feature reuse?
+  {Towards} understanding the effectiveness of {MAML}. In: Int. Conf. Learn.
+  Represent. (ICLR) (2020)
+
+\bibitem{rajendran2020metaaug}
+Rajendran, J., Irpan, A., Jang, E.: Meta-learning requires meta-augmentation.
+  In: Adv. Neural Inf. Process. Syst. 33. pp. 5705--5715 (2020)
+
+\bibitem{schmidl2022tseval}
+Schmidl, S., Wenig, P., Papenbrock, T.: Anomaly detection in time series: a
+  comprehensive evaluation. Proc. VLDB Endow.  \textbf{15}(9),  1779--1797
+  (2022). \doi{10.14778/3538598.3538602}
+
+\bibitem{serradilla2022dlpdm}
+Serradilla, O., Zugasti, E., Rodriguez, J., Zurutuza, U.: Deep learning models
+  for predictive maintenance: a survey, comparison, challenges and prospects.
+  Appl. Intell.  \textbf{52}(10),  10934--10964 (2022).
+  \doi{10.1007/s10489-021-03004-y}
+
+\bibitem{snell2017proto}
+Snell, J., Swersky, K., Zemel, R.: Prototypical networks for few-shot learning.
+  In: Adv. Neural Inf. Process. Syst. 30. pp. 4077--4087 (2017)
+
+\bibitem{sorbo2024metricmaze}
+S{\o}rb{\o}, S., Ruocco, M.: Navigating the metric maze: a taxonomy of
+  evaluation metrics for anomaly detection in time series. Data Min. Knowl.
+  Discov.  \textbf{38}(3),  1027--1068 (2024). \doi{10.1007/s10618-023-00988-8}
+
+\bibitem{wang2022fsad}
+Wang, Z., Zhou, Y., Wang, R., Lin, T.Y., Shah, A., Lim, S.N.: Few-shot
+  fast-adaptive anomaly detection. In: Adv. Neural Inf. Process. Syst. 35. pp.
+  4957--4970 (2022). \doi{10.52202/068431-0358}
+
+\bibitem{wojak2026shift}
+Wojak-Strzelecka, N., Bobek, S., Nalepa, G.J., Stefanowski, J.: Towards
+  differentiating between failures and domain shifts in industrial data
+  streams. arXiv preprint arXiv:2603.18032 (2026),
+  \url{https://arxiv.org/abs/2603.18032}
+
+\bibitem{yan2025hcai}
+Yan, J., Liu, Z., Leng, J., Zhao, J.L., Chen, C., Zhang, D., Tao, Y., Wang, Y.,
+  Liu, T., Zhang, C., Tong, Y., Mourtzis, D., Wang, L.: Human-centric
+  artificial intelligence towards {Industry 5.0}: retrospect and prospect. J.
+  Ind. Inf. Integr.  \textbf{47},  100903 (2025).
+  \doi{10.1016/j.jii.2025.100903}
+
+\bibitem{yin2020memorization}
+Yin, M., Tucker, G., Zhou, M., Levine, S., Finn, C.: Meta-learning without
+  memorization. In: Int. Conf. Learn. Represent. (ICLR) (2020)
+
+\bibitem{zamanzadeh2025tsadsurvey}
+Zamanzadeh~Darban, Z., Webb, G.I., Pan, S., Aggarwal, C., Salehi, M.: Deep
+  learning for time series anomaly detection: A survey. ACM Comput. Surv.
+  \textbf{57}(1),  1--42 (2025). \doi{10.1145/3691338}
+
+\bibitem{zhang2022smallimbalanced}
+Zhang, T., Chen, J., Li, F., Zhang, K., Lv, H., He, S., Xu, E.: Intelligent
+  fault diagnosis of machines with small \& imbalanced data: a state-of-the-art
+  review and possible extensions. ISA Trans.  \textbf{119},  152--171 (2022).
+  \doi{10.1016/j.isatra.2021.02.042}
+
+\bibitem{zou2023pump}
+Zou, F., Sang, S., Jiang, M., Li, X., Zhang, H.: Few-shot pump anomaly
+  detection via {Diff-WRN}-based model-agnostic meta-learning strategy. Struct.
+  Health Monit.  \textbf{22}(4),  2674--2687 (2023).
+  \doi{10.1177/14759217221132114}
+
+\end{thebibliography}
